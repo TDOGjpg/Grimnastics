@@ -8,7 +8,12 @@ function toggleMenu() {
     const dropdown = document.getElementById("myDropdown");
 
     if (dropdown) {
-        dropdown.classList.toggle("show");
+        const isOpen = dropdown.classList.toggle("show");
+        const menuButton = document.querySelector(".dropdown .dropbtn");
+
+        if (menuButton) {
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+        }
     }
 
 }
@@ -29,6 +34,12 @@ window.addEventListener("click", function(event) {
 
         if (dropdown) {
             dropdown.classList.remove("show");
+        }
+
+        const menuButton = document.querySelector(".dropdown .dropbtn");
+
+        if (menuButton) {
+            menuButton.setAttribute("aria-expanded", "false");
         }
 
     }

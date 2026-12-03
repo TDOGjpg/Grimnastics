@@ -1,135 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <title>The GRIMNASTICS</title>
-    <link rel="stylesheet" href="styles/main.css">
-    <script src="js/main.js"></script>
+    <meta name="theme-color" content="#080808">
+    <title>Toolkit — The GRIMNASTICS</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <script src="../controllers/main.js" defer></script>
+    <link rel="stylesheet" href="../styles/pages/toolkit.css">
 </head>
 <body>
-
-        <style>
-            body {
-                margin: 0;
-
-                font-family: myfont;
-            }
-
-            .dropdown {
-                position: relative;
-                display: inline-block;
-            }
-
-            .dropbtn {
-                background-color: #9eff00;
-                color: #ff0054;
-                padding: 16px 20px;
-                font-size: 20px;
-                border: none;
-                cursor: pointer;
-            }
-
-            .dropdown-content {
-                display: none;
-                position: absolute;
-                color: ;
-                #9eff00 min-width: 320px;
-                border: 8px solid #ff0054;
-                z-index: 1;
-            }
-
-            .dropdown-content a {
-                color: black;
-                padding: 12px 16px;
-                text-decoration: none;
-                display: block;
-                font-size: 16px;
-            }
-
-            .dropdown-content a:hover {
-                background-color: #eeeeee;
-            }
-
-            .show {
-                display: block;
-            }
-        </style>
-    </head>
-
-    <body>
-
-        <div class="dropdown">
-
-            <button onclick="myFunction()" class="dropbtn">
-                MENU
-            </button>
-
+    <main class="toolkit-page">
+        <nav class="dropdown" aria-label="Main menu">
+            <button type="button" onclick="myFunction()" class="dropbtn" aria-controls="myDropdown" aria-expanded="false">MENU</button>
             <div id="myDropdown" class="dropdown-content">
-
-                <a href="home.html">home</a>
-
-                <a href="video.html">Film</a>
-
-                 <a href="merch.html">Fashion</a>
-
-                 <a href="collectief.html">Collectief</a>
-
-                 <a href="forum.html"> The GRIMNASTICS CHANNEL</a>
-
-
-
+                <a href="../views/home.html">Home</a>
+                <a href="../views/video.html">Film</a>
+                <a href="../views/merch.html">Fashion</a>
+                <a href="../views/collectief.html">Collectief</a>
+                <a href="../views/forum.html">The GRIMNASTICS CHANNEL</a>
             </div>
-
-        </div>
-
-
-        <script>
-
-            function myFunction() {
-                document.getElementById("myDropdown").classList.toggle("show");
-            }
-
-            window.onclick = function (event) {
-
-                if (!event.target.matches('.dropbtn')) {
-
-                    const dropdowns = document.getElementsByClassName("dropdown-content");
-
-                    for (let i = 0; i < dropdowns.length; i++) {
-
-                        let openDropdown = dropdowns[i];
-
-                        if (openDropdown.classList.contains('show')) {
-                            openDropdown.classList.remove('show');
-                        }
-
-                    }
-                }
-            }
-
-        </script>
-
-    </body>
-
-
-    <h1 class="title">
-        Toolkit
-    </h1>
-
-
-</html>
-
-    <marquee> - how to be a grimnastic -  </marquee>
-  
-    <div>
-    
-
-
-
-
-
-<p>WADDUP.</p>
+        </nav>
+        <h1 class="title">Toolkit</h1>
+        <marquee>- how to be a grimnastic -</marquee>
+        <article class="toolkit-copy">
+            <p>WADDUP.</p>
 
 <p>Dus jij wil een Grimnastic worden?</p>
 
@@ -308,7 +204,7 @@
 <p>NOW GO MAKE SOMETHING.</p>
 
 <p>WELCOME TO THE GRIMNASTICS.</p>
-    </div>
-
-    
+        </article>
+    </main>
 </body>
+</html>

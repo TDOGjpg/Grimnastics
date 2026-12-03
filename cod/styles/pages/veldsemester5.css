@@ -1,0 +1,26 @@
+.veld-page {
+            min-height: 100vh;
+            padding: clamp(18px, 5vw, 64px);
+            background: #080808;
+            color: #9eff00;
+        }
+        .veld-page h1 {
+            margin: 0 0 24px;
+            font-size: clamp(2.5rem, 12vw, 9rem);
+            line-height: .9;
+            overflow-wrap: anywhere;
+        }
+        .veld-page img,
+        .veld-page video {
+            display: block;
+            width: min(100%, 1100px);
+            max-height: 80svh;
+            margin: 0 auto 24px;
+            object-fit: contain;
+        }
+        .veld-page a {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            color: #ff0054;
+        }

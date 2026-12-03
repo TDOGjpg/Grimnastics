@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>THE GRIMNASTICS — RADIO</title>
+
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <link rel="stylesheet" href="../styles/pages/radio.css">
+</head>
+
+<body>
+
+    <!-- WEBSITE -->
+    <iframe
+        id="siteFrame"
+        src="../views/home.html"
+        title="THE GRIMNASTICS website"
+        allow="autoplay; fullscreen"
+    ></iframe>
+
+
+    <!-- RADIO PLAYER -->
+    <div class="radio-player" id="radioPlayer">
+
+        <div class="radio-header">
+            <div class="radio-brand">THE GRIMNASTICS RADIO</div>
+
+            <button
+                class="radio-collapse"
+                id="radioCollapse"
+                aria-label="Collapse radio player"
+                title="Collapse / expand"
+                type="button"
+            >−</button>
+        </div>
+
+        <div class="radio-content">
+
+            <div class="radio-track-label">NOW PLAYING</div>
+
+            <div class="radio-track-name" id="trackName">
+                Loading...
+            </div>
+
+            <div class="radio-status">
+                <div class="radio-live">
+                    <span class="radio-dot"></span>
+                    <span id="radioStatus">READY</span>
+                </div>
+
+                <span>GRIMNASTICS FM</span>
+            </div>
+
+            <div class="radio-progress">
+                <input
+                    type="range"
+                    id="progressBar"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    aria-label="Track progress"
+                >
+
+                <div class="radio-times">
+                    <span id="currentTime">0:00</span>
+                    <span id="remainingTime">-0:00</span>
+                </div>
+            </div>
+
+            <div class="radio-controls">
+                <button id="shuffleButton" title="Shuffle" aria-label="Shuffle" type="button">⤨</button>
+                <button id="previousButton" title="Previous" aria-label="Previous" type="button">|◀</button>
+                <button id="playButton" class="play-button" title="Play" aria-label="Play" type="button">▶</button>
+                <button id="nextButton" title="Next" aria-label="Next" type="button">▶|</button>
+            </div>
+
+            <div class="radio-volume">
+                <span>VOL</span>
+
+                <input
+                    type="range"
+                    id="volumeSlider"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="0.7"
+                    aria-label="Volume"
+                >
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- AUDIO -->
+    <audio id="radioAudio" preload="metadata"></audio>
+
+
+    <!-- FOOTER -->
+    <footer class="grim-footer" id="grimFooter">
+
+        <div
+            class="grim-footer-main"
+            id="footerMain"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+        >
+            <span class="grim-footer-toggle">
+                MENU
+                <span class="grim-footer-plus">+</span>
+            </span>
+
+            <span class="grim-footer-title">
+                TOGETHER WE CAN BE GRIMTASTIC.
+            </span>
+        </div>
+
+        <nav class="grim-footer-dropdown">
+            <a href="../views/home.html">HOME</a>
+            <a href="../views/merch.html">FASHION</a>
+            <a href="../views/video.html">FILM</a>
+            <a href="../views/manifest.html">MANIFEST</a>
+            <a href="../views/forum.html">THE GRIMNASTICS CHANNEL</a>
+        </nav>
+
+    </footer>
+
+
+    <script src="../controllers/radio.js"></script>
+
+</body>
+</html>

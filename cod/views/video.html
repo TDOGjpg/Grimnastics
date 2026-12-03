@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE GRIMNASTICS — FILM</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <link rel="stylesheet" href="../styles/pages/video.css">
+</head>
+
+<body>
+
+    <!-- MENU -->
+
+    <div class="dropdown">
+        <button onclick="myFunction()" class="dropbtn">MENU</button>
+
+        <div id="myDropdown" class="dropdown-content">
+            <a href="../views/home.html">Home</a>
+            <a href="../views/merch.html">Fashion</a>
+            <a href="../views/manifest.html">Manifest</a>
+            <a href="../views/forum.html">The GRIMNASTICS CHANNEL</a>
+        </div>
+    </div>
+
+    <!-- HERO -->
+
+    <header class="hero">
+        <h1 class="title">
+            NASTY<br>
+            <span>VIDEOS.</span>
+        </h1>
+
+        <div class="hero-bottom">
+            <p>NOT EVERYTHING NEEDS TO MAKE SENSE. JUST PRESS RECORD.</p>
+            <div class="hero-symbol">✳</div>
+        </div>
+    </header>
+
+    <!-- MARQUEE -->
+
+    <div class="marquee">
+        <div class="marquee-track">
+            ✳ ITS THE NASTY FILMS ON YOUR SCREEN ✳ SHOOT SOMETHING ✳ MAKE SOME NOISE ✳ ITS THE NASTY FILMS ON YOUR SCREEN ✳ SHOOT SOMETHING ✳ MAKE SOME NOISE ✳
+        </div>
+    </div>
+
+    <!-- FILM INTRO -->
+
+    <section class="film-intro">
+        <h2>ROLL<br>THE TAPE.</h2>
+
+        <p>
+            RANDOM IDEAS. DIY EXPERIMENTS.
+            THINGS WE MAKE, FILM AND THROW OUT INTO THE WORLD.
+            THIS IS WHAT WE'VE BEEN UP TO.
+        </p>
+    </section>
+
+    <!-- VIDEOS -->
+
+    <section class="film-grid">
+
+        <div class="film-item">
+            <video controls playsinline preload="auto">
+                <source src="../recourse/tygo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <div class="film-item">
+            <video controls playsinline preload="auto">
+                <source src="../recourse/diy rig Tygo Nas.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+    </section>
+
+    <!-- END SECTION -->
+
+    <section class="end-section">
+        <h2>KEEP<br>ROLLING.</h2>
+        <p>✳ MADE BY GOONS, FOR GOONS. ✳</p>
+    </section>
+
+    <!-- MENU SCRIPT -->
+
+    <script src="../controllers/video.js"></script>
+
+</body>
+</html>
+
+<!-- ==========================================
+     THE GRIMNASTICS — FOOTER MENU
+========================================== -->
+
+<footer class="grim-footer">
+
+    <div class="grim-footer-main"
+         onclick="this.parentElement.classList.toggle('footer-open')">
+
+        <span class="grim-footer-toggle">
+            MENU <span class="grim-footer-plus">+</span>
+        </span>
+
+        <span class="grim-footer-title">
+            TOGETHER WE CAN BE GRIMTASTIC.
+        </span>
+
+    </div>
+
+    <nav class="grim-footer-dropdown">
+        <a href="../views/home.html">HOME</a>
+        <a href="../views/merch.html">FASHION</a>
+        <a href="../views/manifest.html">MANIFEST</a>
+        <a href="../views/forum.html">THE GRIMNASTICS CHANNEL</a>
+    </nav>
+
+</footer>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE GRIMNASTICS — RADIO</title>
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <link rel="stylesheet" href="../styles/pages/index.css">
+</head>
+
+<body>
+
+    <iframe
+        id="siteFrame"
+        src="../views/home.html"
+        title="The GRIMNASTICS website">
+    </iframe>
+
+    <!-- RADIO PLAYER -->
+
+    <div class="radio-player">
+
+        <div class="radio-top">
+
+            <div class="radio-logo">
+                ✳ GRIMNASTICS RADIO
+            </div>
+
+            <div class="radio-header-right">
+
+                <div class="radio-status" id="radioStatus">
+                    READY TO PLAY
+                </div>
+
+                <button
+                    class="radio-toggle"
+                    id="radioToggle"
+                    aria-label="Collapse radio"
+                    aria-expanded="true">
+                    −
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="radio-track">
+
+            <div class="radio-track-label">
+                NOW PLAYING
+            </div>
+
+            <div class="radio-track-title" id="trackTitle">
+                SELECT YOUR NOISE.
+            </div>
+
+        </div>
+
+        <!-- CASSETTE -->
+
+        <div class="cassette-wrap" aria-hidden="true">
+
+            <div class="cassette">
+
+                <div class="cassette-window">
+                    <div class="cassette-reel"></div>
+                    <div class="cassette-reel"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PROGRESS BAR -->
+
+        <div class="radio-progress-area">
+
+            <div class="radio-time">
+                <span id="currentTime">0:00</span>
+                <span id="totalTime">0:00</span>
+            </div>
+
+            <div class="progress-track">
+
+                <div class="progress-fill" id="progressFill"></div>
+
+                <input
+                    type="range"
+                    class="progress-slider"
+                    id="progressSlider"
+                    min="0"
+                    max="1000"
+                    value="0"
+                    step="1"
+                    aria-label="Seek through current track">
+
+            </div>
+
+        </div>
+
+        <!-- MAIN CONTROLS -->
+
+        <div class="radio-controls">
+
+            <button id="previousButton" title="Previous track">
+                |◀
+            </button>
+
+            <button id="playButton" class="play-button">
+                PLAY
+            </button>
+
+            <button id="nextButton" title="Next track">
+                ▶|
+            </button>
+
+            <div class="volume-area">
+                VOL
+
+                <input
+                    id="volumeControl"
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="0.7">
+            </div>
+
+        </div>
+
+        <!-- EXTRA CONTROLS -->
+
+        <div class="radio-extra-controls">
+
+            <button id="shuffleButton" class="active" aria-pressed="true">
+                SHUFFLE: ON
+            </button>
+
+            <button id="repeatButton" aria-pressed="false">
+                REPEAT: OFF
+            </button>
+
+            <button id="muteButton" aria-pressed="false">
+                MUTE
+            </button>
+
+        </div>
+
+        <div class="radio-bottom">
+            <span>SOME LOUD SH*T.</span>
+            <span>ELECTRONIC / BIG BEAT / RAVE</span>
+        </div>
+
+    </div>
+
+    <audio id="grimAudio" preload="metadata"></audio>
+
+    <script src="../controllers/index.js"></script>
+
+    <!-- WEBSITE FOOTER -->
+
+    <footer class="grim-footer">
+
+        <div class="grim-footer-main"
+             onclick="this.parentElement.classList.toggle('footer-open')">
+
+            <span class="grim-footer-toggle">
+                MENU <span class="grim-footer-plus">+</span>
+            </span>
+
+            <span class="grim-footer-title">
+                TOGETHER WE CAN BE GRIMTASTIC.
+            </span>
+
+        </div>
+
+        <nav class="grim-footer-dropdown">
+            <a href="../views/merch.html">FASHION</a>
+            <a href="../views/video.html">FILM</a>
+            <a href="../views/manifest.html">MANIFEST</a>
+            <a href="../views/forum.html">THE GRIMNASTICS CHANNEL</a>
+        </nav>
+
+    </footer>
+
+</body>
+</html>

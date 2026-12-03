@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>THE GRIMNASTICS</title>
+
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/home.css">
+    <script src="../controllers/main.js" defer></script>
+    <script src="../controllers/home.js" defer></script>
+    <link rel="stylesheet" href="../styles/responsive.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         LANGUAGE SWITCH
+    ====================================== -->
+
+    <div class="language-switch" role="group" aria-label="Choose language">
+        <button type="button" id="language-en" aria-pressed="true">EN</button>
+        <button type="button" id="language-nl" aria-pressed="false">NL</button>
+    </div>
+
+    <!-- =====================================
+         MENU
+    ====================================== -->
+
+    <div class="dropdown">
+
+        <button
+            id="menuButton"
+            type="button"
+            onclick="toggleMenu()"
+            class="dropbtn"
+            data-i18n="menu"
+            aria-expanded="false"
+            aria-controls="myDropdown"
+        >
+            MENU
+        </button>
+
+        <nav id="myDropdown" class="dropdown-content" aria-label="Main menu">
+
+            <a href="../views/about.html" data-i18n="navAbout">About</a>
+            <a href="../views/ogs.html" data-i18n="navOgs">DE OG'S</a>
+            <a href="../views/manifest.html" data-i18n="navManifest">Manifest</a>
+            <a href="../views/forum.html" data-i18n="navChannel">The GRIMNASTICS CHANNEL</a>
+
+        </nav>
+
+    </div>
+
+    <main class="homepage">
+
+        <!-- =====================================
+             01 — LOGO
+        ====================================== -->
+
+        <section class="hero">
+
+            <div class="hero-label" data-i18n="heroLabel">
+                WELCOME TO OUR LITTLE CORNER OF THE INTERNET.
+            </div>
+
+            <div class="hero-logo">
+
+                <h1>
+                    THE<br>
+                    GRIMNASTICS
+                </h1>
+
+            </div>
+
+            <div class="hero-subtitle">
+
+                <span data-i18n="heroSubtitleOne">
+                    TWO GOONS.<br>
+                    TOO MANY PLANS.
+                </span>
+
+                <span data-i18n="heroSubtitleTwo">
+                    NOT ENOUGH TIME.
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             02 — INVITATION
+        ====================================== -->
+
+        <section class="invitation">
+
+            <div class="invitation-inner">
+
+                <div class="invitation-label" data-i18n="invitationLabel">
+                    YOU'RE INVITED. NO APPLICATION NEEDED.
+                </div>
+
+                <h2 class="invitation-title">
+                    WADDUP,<br>
+                    YOU.
+                </h2>
+
+                <div class="invitation-copy">
+
+                    <p data-i18n="invitationOne">
+                        The GRIMNASTICS is about making things together.
+                        Learning from each other, trying stuff you've never tried
+                        and turning random ideas into something real.
+                    </p>
+
+                    <p data-i18n="invitationTwo">
+                        You don't need experience.
+                        You don't need a masterplan.
+                        You don't even need to know where to start.
+                    </p>
+
+                    <p data-i18n="invitationThree">
+                        Just bring your ideas, your curiosity and a willingness
+                        to create something with someone else.
+                    </p>
+
+                    <p class="invitation-highlight" data-i18n="invitationHighlight">
+                        THERE'S ROOM FOR ONE MORE.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             03 — MANIFEST ATTACK
+        ====================================== -->
+
+        <section class="manifest-section">
+
+            <div class="manifest-topline" data-i18n="manifestTopline">
+                OKAY, BUT FIRST...
+            </div>
+
+            <div class="manifest-stage">
+
+                <!-- ROTATING TEXT RING 1 -->
+
+                <div class="manifest-ring">
+
+                    <svg viewBox="0 0 600 600">
+
+                        <defs>
+                            <path
+                                id="manifestCircleOne"
+                                d="M 300,300
+                                   m -265,0
+                                   a 265,265 0 1,1 530,0
+                                   a 265,265 0 1,1 -530,0"
+                            />
+                        </defs>
+
+                        <text>
+                            <textPath href="#manifestCircleOne" data-i18n="ringOne">
+                                THE GRIMNASTICS ✳︎ MAKE SOMETHING ✳︎ MAKE A MESS ✳︎ MAKE IT TOGETHER ✳︎
+                            </textPath>
+                        </text>
+
+                    </svg>
+
+                </div>
+
+                <!-- ROTATING TEXT RING 2 -->
+
+                <div class="manifest-ring manifest-ring-two">
+
+                    <svg viewBox="0 0 600 600">
+
+                        <defs>
+                            <path
+                                id="manifestCircleTwo"
+                                d="M 300,300
+                                   m -265,0
+                                   a 265,265 0 1,1 530,0
+                                   a 265,265 0 1,1 -530,0"
+                            />
+                        </defs>
+
+                        <text>
+                            <textPath href="#manifestCircleTwo" data-i18n="ringTwo">
+                                NO RULES? WELL, A FEW IDEAS ✳︎ READ THE MANIFEST ✳︎
+                            </textPath>
+                        </text>
+
+                    </svg>
+
+                </div>
+
+                <!-- FLOATING DECORATIONS -->
+
+                <span class="manifest-decoration decoration-one">✳︎</span>
+                <span class="manifest-decoration decoration-two">↗︎</span>
+                <span class="manifest-decoration decoration-three">!!!</span>
+                <span class="manifest-decoration decoration-four">★︎</span>
+
+                <!-- SIDE TEXT -->
+
+                <div class="manifest-side-text manifest-side-left" data-i18n="sideLeft">
+                    ATTENTION PLEASE!!!
+                </div>
+
+                <div class="manifest-side-text manifest-side-right" data-i18n="sideRight">
+                    THIS IS IMPORTANT!!!
+                </div>
+
+                <!-- THE BUTTON -->
+
+                <a href="../views/manifest.html"
+                   class="manifest-button"
+                   aria-label="Read the GRIMNASTICS Manifest">
+
+                    <span class="manifest-button-small" data-i18n="buttonSmall">
+                        ⚠︎ HEY YOU!!! ⚠︎
+                    </span>
+
+                    <span class="manifest-button-main" data-i18n="buttonMain">
+                        READ THE<br>
+                        MANIFEST
+                    </span>
+
+                    <span class="manifest-button-bottom" data-i18n="buttonBottom">
+                        CLICK IT. CLICK IT. CLICK IT. ↗︎
+                    </span>
+
+                </a>
+
+            </div>
+
+            <div class="manifest-bottomline" data-i18n="manifestBottomline">
+                YOU KNOW YOU WANT TO.
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             MOVING TEXT
+        ====================================== -->
+
+        <div class="manifest-marquee">
+
+            <div class="manifest-marquee-track">
+
+                <span data-i18n="marquee">
+                    MAKE SOMETHING. MAKE A MESS. MAKE IT TOGETHER. ✳︎
+                </span>
+
+                <span data-i18n="marquee">
+                    MAKE SOMETHING. MAKE A MESS. MAKE IT TOGETHER. ✳︎
+                </span>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- =====================================
+         FOOTER MENU
+    ====================================== -->
+
+    <footer class="grim-footer">
+
+        <div
+            class="grim-footer-main"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-controls="footerLinks"
+        >
+
+            <span class="grim-footer-toggle">
+                <span data-i18n="footerMenu">MENU</span>
+                <span class="grim-footer-plus">+</span>
+            </span>
+
+            <span class="grim-footer-title" data-i18n="footerTitle">
+                TOGETHER WE CAN BE GRIMTASTIC.
+            </span>
+
+        </div>
+
+        <nav class="grim-footer-dropdown" id="footerLinks" aria-label="Footer menu">
+
+            <a href="../views/home.html" data-i18n="footerHome">HOME</a>
+            <a href="../views/about.html" data-i18n="footerAbout">ABOUT</a>
+            <a href="../views/ogs.html" data-i18n="footerOgs">DE OG'S</a>
+            <a href="../views/manifest.html" data-i18n="footerManifest">MANIFEST</a>
+            <a href="../views/forum.html" data-i18n="footerChannel">THE GRIMNASTICS CHANNEL</a>
+
+        </nav>
+
+    </footer>
+
+
+
+</body>
+</html>

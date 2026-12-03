@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE GRIMNASTICS CHANNEL</title>
+<link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <link rel="stylesheet" href="../styles/pages/forum.css">
+</head>
+
+<body>
+
+<!-- LANGUAGE SWITCH -->
+<div class="language-switch">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="nl">NL</button>
+</div>
+
+<!-- TOP MENU -->
+<div class="dropdown">
+    <button onclick="myFunction()" class="dropbtn">MENU</button>
+    <div id="myDropdown" class="dropdown-content">
+        <a href="../views/home.html">HOME</a>
+        <a href="../views/about.html">ABOUT</a>
+        <a href="../views/ogs.html">DE OG'S</a>
+        <a href="../views/manifest.html">MANIFEST</a>
+    </div>
+</div>
+
+<!-- TOP MARQUEE -->
+<div class="marquee-wrap">
+    <div class="marquee-track">
+        <span data-nl="✳ EEN ONTMOETINGSPLAATS VOOR ECHTE GRIMNASTICS ✳ ZEG IETS ✳ VIND JE MENSEN ✳"
+              data-en="✳ A MEETING PLACE FOR THE TRUE GRIMNASTICS ✳ SAY SOMETHING ✳ FIND YOUR PEOPLE ✳">
+            ✳ A MEETING PLACE FOR THE TRUE GRIMNASTICS ✳ SAY SOMETHING ✳ FIND YOUR PEOPLE ✳
+        </span>
+        <span data-nl="✳ EEN ONTMOETINGSPLAATS VOOR ECHTE GRIMNASTICS ✳ ZEG IETS ✳ VIND JE MENSEN ✳"
+              data-en="✳ A MEETING PLACE FOR THE TRUE GRIMNASTICS ✳ SAY SOMETHING ✳ FIND YOUR PEOPLE ✳">
+            ✳ A MEETING PLACE FOR THE TRUE GRIMNASTICS ✳ SAY SOMETHING ✳ FIND YOUR PEOPLE ✳
+        </span>
+    </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+    <h1 class="hero-title">
+        THE<br>GRIMNASTICS<br><span class="outline">CHANNEL.</span>
+    </h1>
+    <div class="hero-bottom">
+        <p data-nl="EEN PLEK OM VRAGEN TE STELLEN, SAMENWERKINGEN TE VINDEN OF GEWOON EEN IDEE HET UNIVERSUM IN TE GOOIEN."
+           data-en="A PLACE TO ASK QUESTIONS, FIND COLLABORATORS OR JUST THROW AN IDEA INTO THE VOID.">
+            A PLACE TO ASK QUESTIONS, FIND COLLABORATORS OR JUST THROW AN IDEA INTO THE VOID.
+        </p>
+        <div class="hero-stamp">✳</div>
+    </div>
+</header>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+    <strong data-nl="DIT IS JOUW PLEK." data-en="THIS IS YOUR SPACE.">THIS IS YOUR SPACE.</strong>
+    <span data-nl="PLAATS IETS. BEGIN IETS." data-en="POST SOMETHING. START SOMETHING.">
+        POST SOMETHING. START SOMETHING.
+    </span>
+</div>
+
+<main class="channel">
+
+    <div class="section-label">
+        <span data-nl="01 / DE INTRODUCTIE" data-en="01 / THE INTRODUCTION">01 / THE INTRODUCTION</span>
+    </div>
+
+    <p class="channel-intro">
+        <span data-nl="EEN GRIMNASTIC MAATJE NODIG?"
+              data-en="LOOKING FOR A GRIMNASTIC PARTNER?">EEN GRIMNASTIC MAATJE NODIG?</span>
+        <br>
+        <span data-nl="OF GEWOON EEN VRAAG?"
+              data-en="OR JUST HAVE A QUESTION?">OF GEWOON EEN VRAAG?</span>
+        <br>
+        <span data-nl="HIER KUN JE TERECHT IN THE GRIMNASTICS CHANNEL."
+              data-en="THIS IS THE PLACE FOR YOU IN THE GRIMNASTICS CHANNEL.">
+            HIER KUN JE TERECHT IN THE GRIMNASTICS CHANNEL.
+        </span>
+    </p>
+
+    <!-- NEW MESSAGE -->
+    <form class="message-form" id="messageForm">
+        <div class="form-top">
+            <h2 data-nl="LAAT<br>EEN BERICHT ACHTER." data-en="LEAVE<br>A MESSAGE.">
+                LEAVE<br>A MESSAGE.
+            </h2>
+            <span class="form-number">FORM / 001 ✳</span>
+        </div>
+
+        <input type="text" id="username" placeholder="YOUR NAME" maxlength="30" required>
+
+        <textarea id="messageInput" placeholder="WRITE SOMETHING..." maxlength="1000" required></textarea>
+
+        <div class="media-upload">
+            <label for="mediaInput" class="media-upload-label"
+                   data-nl="+ FOTO / VIDEO TOEVOEGEN" data-en="+ ADD PHOTO / VIDEO">
+                + ADD PHOTO / VIDEO
+            </label>
+
+            <input type="file" id="mediaInput" accept="image/*,video/*">
+
+            <div class="media-info"
+                 data-nl="ÉÉN FOTO OF VIDEO · MAX 20 MB"
+                 data-en="ONE PHOTO OR VIDEO · MAX 20 MB">
+                ONE PHOTO OR VIDEO · MAX 20 MB
+            </div>
+
+            <div class="media-preview" id="mediaPreview"></div>
+
+            <button type="button" class="remove-media" id="removeMedia"
+                    data-nl="BESTAND VERWIJDEREN" data-en="REMOVE FILE">
+                REMOVE FILE
+            </button>
+
+            <div class="upload-status" id="uploadStatus"></div>
+        </div>
+
+        <button type="submit" class="post-button"
+                data-nl="PLAATS BERICHT ↗" data-en="POST MESSAGE ↗">
+            POST MESSAGE ↗
+        </button>
+    </form>
+
+    <!-- COMPACT GLITCH BUTTON -->
+    <div class="glitch-strip" id="glitchStrip">
+        <div class="glitch-left">
+            <span class="glitch-kicker"
+                  data-nl="KANAALSTATUS / NIET HELEMAAL STABIEL"
+                  data-en="CHANNEL STATUS / NOT ENTIRELY STABLE">
+                CHANNEL STATUS / NOT ENTIRELY STABLE
+            </span>
+            <span class="glitch-output" id="glitchOutput" aria-live="polite">
+                EVERYTHING IS PROBABLY FINE.
+            </span>
+        </div>
+
+        <span class="glitch-counter" id="glitchCounter">ERR_000</span>
+
+        <button type="button" class="glitch-button" id="glitchButton">
+            DISTURB THE CHANNEL
+        </button>
+    </div>
+
+    <!-- MESSAGE LIST -->
+    <div class="messages-heading">
+        <div class="section-label">
+            <span data-nl="02 / HET COMMUNITYBORD"
+                  data-en="02 / THE COMMUNITY BOARD">
+                02 / THE COMMUNITY BOARD
+            </span>
+        </div>
+        <h2 class="messages-title">THE<br>CHANNEL.</h2>
+        <p class="messages-subtitle"
+           data-nl="WAT SPEELT ER, GRIMNASTICS?"
+           data-en="WHAT'S GOING ON, GRIMNASTICS?">
+            WHAT'S GOING ON, GRIMNASTICS?
+        </p>
+    </div>
+
+    <div id="messages">
+        <p class="empty-message"
+           data-nl="VERBINDING MAKEN MET HET KANAAL..."
+           data-en="CONNECTING TO THE CHANNEL...">
+            CONNECTING TO THE CHANNEL...
+        </p>
+    </div>
+
+    <div class="account-setup" id="adminPanel">
+        <h3>ADMIN ACCESS</h3>
+        <form id="adminLoginForm">
+            <label for="adminCode">ADMIN CODE</label>
+            <input id="adminCode" name="adminCode" type="password" autocomplete="current-password" required>
+            <button type="submit" class="post-button">UNLOCK ADMIN TOOLS</button>
+        </form>
+        <p class="account-setup-status" id="adminStatus" role="status" aria-live="polite"></p>
+    </div>
+
+</main>
+
+<!-- BOTTOM MARQUEE -->
+<div class="bottom-marquee">
+    <div class="marquee-track">
+        <span data-nl="MAAK CONTACT ✳ DEEL IDEEËN ✳ VIND JE MENSEN ✳ MAAK CONTACT ✳ DEEL IDEEËN ✳"
+              data-en="MAKE CONTACT ✳ SHARE IDEAS ✳ FIND YOUR PEOPLE ✳ MAKE CONTACT ✳ SHARE IDEAS ✳">
+            MAKE CONTACT ✳ SHARE IDEAS ✳ FIND YOUR PEOPLE ✳ MAKE CONTACT ✳ SHARE IDEAS ✳
+        </span>
+        <span data-nl="MAAK CONTACT ✳ DEEL IDEEËN ✳ VIND JE MENSEN ✳ MAAK CONTACT ✳ DEEL IDEEËN ✳"
+              data-en="MAKE CONTACT ✳ SHARE IDEAS ✳ FIND YOUR PEOPLE ✳ MAKE CONTACT ✳ SHARE IDEAS ✳">
+            MAKE CONTACT ✳ SHARE IDEAS ✳ FIND YOUR PEOPLE ✳ MAKE CONTACT ✳ SHARE IDEAS ✳
+        </span>
+    </div>
+</div>
+
+<!-- CLOSING -->
+<section class="closing">
+    <h2 data-nl="WEES<br>GEEN<br>VREEMDE." data-en="DON'T<br>BE A<br>STRANGER.">
+        DON'T<br>BE A<br>STRANGER.
+    </h2>
+    <p>THE GRIMNASTICS / OUT OF THE ORDINARY.</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="grim-footer">
+    <div class="grim-footer-main" id="footerToggle">
+        <span class="grim-footer-toggle">
+            MENU <span class="grim-footer-plus">+</span>
+        </span>
+        <span class="grim-footer-title"
+              data-nl="SAMEN KUNNEN WE GRIMTASTIC ZIJN."
+              data-en="TOGETHER WE CAN BE GRIMTASTIC.">
+            TOGETHER WE CAN BE GRIMTASTIC.
+        </span>
+    </div>
+
+    <nav class="grim-footer-dropdown">
+        <a href="../views/home.html">HOME</a>
+        <a href="../views/about.html">ABOUT</a>
+        <a href="../views/ogs.html">DE OG'S</a>
+        <a href="../views/manifest.html">MANIFEST</a>
+        <a href="../views/forum.html">THE GRIMNASTICS CHANNEL</a>
+    </nav>
+</footer>
+
+<script src="../controllers/forum-2.js"></script>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="../controllers/forum.js"></script>
+
+</body>
+</html>

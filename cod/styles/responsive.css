@@ -1,0 +1,155 @@
+/* Shared responsive safeguards for every page. Page styles can refine these. */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+html,
+body {
+    max-width: 100%;
+}
+
+body {
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+img,
+video,
+iframe,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+img,
+video {
+    width: auto;
+    height: auto;
+}
+
+.foto-pagina .fullscreen-foto {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    object-fit: cover;
+}
+
+iframe {
+    display: block;
+}
+
+#siteFrame {
+    height: 100vh;
+    height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+figcaption,
+blockquote {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+input,
+textarea,
+select,
+button {
+    max-width: 100%;
+}
+
+textarea {
+    min-width: 0;
+}
+
+pre,
+code {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.dropdown-content {
+    width: max-content;
+    max-width: calc(100vw - 24px);
+}
+
+.dropdown-content a {
+    min-height: 44px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+    table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .fullscreen-foto,
+    .foto-pagina .fullscreen-foto {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        object-fit: cover;
+    }
+}
+
+@media (max-width: 600px) {
+    marquee {
+        max-width: 100%;
+        font-size: clamp(1rem, 6vw, 2rem);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="search"],
+    input[type="url"],
+    input[type="number"],
+    textarea,
+    select {
+        font-size: max(16px, 1em);
+    }
+
+    .dropdown-content {
+        min-width: min(200px, calc(100vw - 24px));
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .radio-player {
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+    }
+}
+
+@media (hover: none) {
+    button:hover,
+    a:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

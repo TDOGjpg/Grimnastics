@@ -1,0 +1,587 @@
+:root {
+            --black: #080808;
+            --green: #9eff00;
+            --pink: #ff0054;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--black);
+            overflow: hidden;
+            font-family: monospace;
+        }
+
+        #siteFrame {
+            display: block;
+            width: 100%;
+            height: 100vh;
+            border: none;
+        }
+
+        /* RADIO PLAYER */
+
+        .radio-player {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 999999;
+            width: 290px;
+            max-width: calc(100vw - 30px);
+            background: rgba(8, 8, 8, 0.94);
+            color: var(--green);
+            border: 1px solid var(--green);
+            box-shadow: 4px 4px 0 var(--pink);
+            padding: 10px 12px;
+            font-family: monospace;
+            backdrop-filter: blur(8px);
+            transition:
+                width .25s ease,
+                padding .25s ease,
+                box-shadow .25s ease;
+        }
+
+        .radio-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #9eff0055;
+            padding-bottom: 7px;
+            margin-bottom: 8px;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .radio-logo {
+            color: var(--pink);
+            font-weight: bold;
+        }
+
+        .radio-header-right {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .radio-status {
+            color: var(--green);
+            text-align: right;
+            font-size: 8px;
+        }
+
+        .radio-toggle {
+            background: var(--pink);
+            color: var(--black);
+            border: none;
+            width: 22px;
+            height: 22px;
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .radio-toggle:hover {
+            background: var(--green);
+            transform: rotate(90deg);
+        }
+
+        /* TRACK */
+
+        .radio-track {
+            min-width: 0;
+            margin-bottom: 9px;
+        }
+
+        .radio-track-label {
+            color: var(--pink);
+            font-size: 8px;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .radio-track-title {
+            font-size: 12px;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+            min-height: 30px;
+        }
+
+        /* MAIN CONTROLS */
+
+        .radio-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .radio-controls button {
+            background: var(--green);
+            color: var(--black);
+            border: none;
+            padding: 7px 9px;
+            font-family: monospace;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .radio-controls button:hover {
+            background: var(--pink);
+            color: var(--green);
+            transform: rotate(-3deg);
+        }
+
+        .radio-controls .play-button {
+            background: var(--pink);
+            color: var(--black);
+            min-width: 52px;
+        }
+
+        .radio-controls .play-button:hover {
+            background: var(--green);
+            color: var(--black);
+        }
+
+        /* VOLUME */
+
+        .volume-area {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: auto;
+            font-size: 9px;
+        }
+
+        .volume-area input {
+            width: 48px;
+            accent-color: var(--pink);
+            cursor: pointer;
+        }
+
+        /* CASSETTE */
+
+        .cassette-wrap {
+            display: flex;
+            justify-content: center;
+            margin: 8px 0 11px;
+            perspective: 500px;
+        }
+
+        .cassette {
+            position: relative;
+            width: 118px;
+            height: 66px;
+            border: 1px solid var(--green);
+            background: linear-gradient(145deg, #242424, #090909 65%);
+            box-shadow: 3px 3px 0 var(--pink);
+            overflow: hidden;
+            transition: box-shadow .25s ease, transform .25s ease;
+        }
+
+        .cassette::before {
+            content: "GRIM TAPE // 001";
+            position: absolute;
+            top: 5px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: var(--pink);
+            font: bold 7px monospace;
+            letter-spacing: 1px;
+        }
+
+        .cassette-window {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            top: 20px;
+            height: 31px;
+            border: 1px solid #9eff0077;
+            background: #080808;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        .cassette-reel {
+            width: 23px;
+            height: 23px;
+            border: 3px solid var(--green);
+            border-radius: 50%;
+            position: relative;
+            background: repeating-conic-gradient(#9eff00 0deg 12deg, #222 12deg 45deg);
+            box-shadow: 0 0 5px #9eff0066;
+        }
+
+        .cassette-reel::after {
+            content: "";
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            background: var(--pink);
+            border: 1px solid #080808;
+            border-radius: 50%;
+            top: 5px;
+            left: 5px;
+        }
+
+        .radio-player.is-playing .cassette-reel {
+            animation: reelSpin 1.8s linear infinite;
+        }
+
+        .radio-player.is-playing .cassette {
+            box-shadow: 3px 3px 0 var(--pink), 0 0 13px #9eff0055;
+        }
+
+        @keyframes reelSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* PROGRESS BAR */
+
+        .radio-progress-area {
+            margin: 8px 0 11px;
+        }
+
+        .radio-time {
+            display: flex;
+            justify-content: space-between;
+            color: var(--pink);
+            font-size: 8px;
+            margin-bottom: 5px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .progress-track {
+            position: relative;
+            height: 7px;
+            background: #333;
+            border: 1px solid #9eff0055;
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--green);
+            box-shadow: 0 0 7px var(--green);
+            pointer-events: none;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: "";
+            position: absolute;
+            right: -3px;
+            top: -3px;
+            width: 7px;
+            height: 7px;
+            background: var(--pink);
+            transform: rotate(45deg);
+            box-shadow: 0 0 6px var(--pink);
+        }
+
+        .progress-slider {
+            position: absolute;
+            inset: -8px 0;
+            width: 100%;
+            height: 23px;
+            margin: 0;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .progress-track:hover {
+            border-color: var(--pink);
+        }
+
+        /* GLITCH EFFECT */
+
+        .radio-track-title.glitching {
+            animation: trackGlitch .38s steps(2, end);
+        }
+
+        @keyframes trackGlitch {
+            0% {
+                transform: translateX(0);
+                text-shadow: none;
+                clip-path: inset(0);
+            }
+
+            20% {
+                transform: translateX(-3px);
+                text-shadow: 3px 0 var(--pink), -3px 0 var(--green);
+                clip-path: inset(20% 0 45%);
+            }
+
+            40% {
+                transform: translateX(3px);
+                text-shadow: -3px 0 var(--pink), 3px 0 var(--green);
+                clip-path: inset(55% 0 10%);
+            }
+
+            60% {
+                transform: translateX(-2px);
+                clip-path: inset(5% 0 65%);
+            }
+
+            100% {
+                transform: translateX(0);
+                text-shadow: none;
+                clip-path: inset(0);
+            }
+        }
+
+        /* SHUFFLE / REPEAT / MUTE */
+
+        .radio-extra-controls {
+            display: flex;
+            gap: 5px;
+            margin-top: 7px;
+        }
+
+        .radio-extra-controls button {
+            flex: 1;
+            padding: 6px 5px;
+            border: 1px solid var(--green);
+            background: transparent;
+            color: var(--green);
+            font: bold 8px monospace;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .radio-extra-controls button:hover,
+        .radio-extra-controls button.active {
+            color: var(--black);
+            background: var(--green);
+            box-shadow: 2px 2px 0 var(--pink);
+        }
+
+        .radio-extra-controls button:active {
+            transform: scale(.95);
+        }
+
+        /* RADIO FOOTER */
+
+        .radio-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+            border-top: 1px solid #9eff0055;
+            margin-top: 8px;
+            padding-top: 7px;
+            font-size: 7px;
+            letter-spacing: .5px;
+            color: var(--pink);
+        }
+
+        /* COLLAPSED PLAYER */
+
+        .radio-player.collapsed {
+            width: 235px;
+            padding: 8px 10px;
+        }
+
+        .radio-player.collapsed .radio-track,
+        .radio-player.collapsed .cassette-wrap,
+        .radio-player.collapsed .radio-progress-area,
+        .radio-player.collapsed .radio-controls,
+        .radio-player.collapsed .radio-extra-controls,
+        .radio-player.collapsed .radio-bottom {
+            display: none;
+        }
+
+        .radio-player.collapsed .radio-top {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        /* MOBILE — RADIO LINKSONDER */
+
+        @media (max-width: 500px) {
+
+            .radio-player {
+                top: auto;
+                right: auto;
+                bottom: 12px;
+                left: 12px;
+                width: 270px;
+                max-width: calc(100vw - 24px);
+                padding: 9px;
+            }
+
+            /* SMALL COLLAPSED RADIO */
+
+            .radio-player.collapsed {
+                width: 175px;
+                max-width: calc(100vw - 24px);
+                padding: 6px 8px;
+            }
+
+            .radio-player.collapsed .radio-status {
+                display: none;
+            }
+
+            .radio-player.collapsed .radio-top {
+                gap: 5px;
+                font-size: 8px;
+            }
+
+            .radio-player.collapsed .radio-logo {
+                font-size: 8px;
+                letter-spacing: 0;
+                white-space: nowrap;
+            }
+
+            .radio-player.collapsed .radio-header-right {
+                gap: 0;
+            }
+
+            .radio-player.collapsed .radio-toggle {
+                width: 22px;
+                height: 22px;
+                flex: 0 0 22px;
+            }
+
+            .radio-controls {
+                gap: 5px;
+            }
+
+            .radio-controls button {
+                padding: 7px;
+            }
+
+            .volume-area input {
+                width: 45px;
+            }
+
+            .radio-extra-controls button {
+                font-size: 7px;
+                padding: 6px 3px;
+            }
+        }
+
+        /* GRIM FOOTER */
+
+        .grim-footer {
+            background: #080808;
+            color: #9eff00;
+            font-family: myfont, sans-serif;
+            border-top: 1px solid #9eff00;
+            position: relative;
+            z-index: 20;
+            overflow: hidden;
+        }
+
+        .grim-footer-main {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 16px 3%;
+            cursor: pointer;
+            gap: 25px;
+        }
+
+        .grim-footer-title {
+            font-size: clamp(13px, 2vw, 21px);
+            transition: color .25s ease, letter-spacing .25s ease;
+            order: 2;
+        }
+
+        .grim-footer-main:hover .grim-footer-title {
+            color: #ff0054;
+            letter-spacing: 1px;
+        }
+
+        .grim-footer-toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ff0054;
+            font-size: 13px;
+            letter-spacing: 2px;
+            transition: letter-spacing .25s ease;
+            order: 1;
+        }
+
+        .grim-footer-main:hover .grim-footer-toggle {
+            letter-spacing: 4px;
+        }
+
+        .grim-footer-plus {
+            display: inline-block;
+            font-size: 23px;
+            transition: transform .35s cubic-bezier(.2,1,.3,1);
+        }
+
+        .grim-footer-dropdown {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 30px;
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 3%;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition:
+                max-height .5s ease,
+                padding .5s ease,
+                opacity .3s ease,
+                transform .4s ease;
+        }
+
+        .grim-footer.footer-open .grim-footer-dropdown {
+            max-height: 200px;
+            padding: 12px 3% 22px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .grim-footer.footer-open .grim-footer-plus {
+            transform: rotate(45deg);
+        }
+
+        .grim-footer-dropdown a {
+            color: #9eff00;
+            text-decoration: none;
+            font-size: clamp(14px, 2vw, 19px);
+            transition: color .2s ease, transform .2s ease;
+        }
+
+        .grim-footer-dropdown a:hover {
+            color: #ff0054;
+            transform: translateY(-3px);
+            text-shadow: 2px 0 #9eff00;
+        }
+
+        @media (max-width: 500px) {
+
+            .grim-footer-main {
+                padding: 13px 4%;
+                gap: 15px;
+            }
+
+            .grim-footer-dropdown {
+                padding-left: 4%;
+                padding-right: 4%;
+                gap: 14px 20px;
+            }
+
+            .grim-footer.footer-open .grim-footer-dropdown {
+                padding-left: 4%;
+                padding-right: 4%;
+            }
+        }
