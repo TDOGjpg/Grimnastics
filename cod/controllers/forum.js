@@ -24,6 +24,15 @@ let adminCode="";
 const adminLoginForm=document.getElementById("adminLoginForm");
 const adminCodeInput=document.getElementById("adminCode");
 const adminStatus=document.getElementById("adminStatus");
+const adminToggle=document.getElementById("adminToggle");
+const adminPanel=document.getElementById("adminPanel");
+let failedAdminAttempts=0;
+
+adminToggle.addEventListener("click",function(){
+    if(failedAdminAttempts>=3)return;
+    adminLoginForm.hidden=!adminLoginForm.hidden;
+    if(!adminLoginForm.hidden)adminCodeInput.focus();
+});
 
 usernameInput.value=localStorage.getItem(USERNAME_KEY)||"";
 
@@ -69,12 +78,27 @@ adminLoginForm.addEventListener("submit",async function(event){
         adminCode=code;
         isAdmin=true;
         adminCodeInput.value="";
+        adminLoginForm.hidden=true;
+        adminToggle.hidden=true;
         adminStatus.textContent="ADMIN TOOLS UNLOCKED FOR THIS TAB.";
         await loadMessages();
     }catch(error){
         adminCode="";
         isAdmin=false;
-        adminStatus.textContent="CODE NOT ACCEPTED.";
+        if(error?.context?.status===401||error?.status===401){
+            failedAdminAttempts++;
+            const remaining=3-failedAdminAttempts;
+            adminStatus.textContent=remaining>0
+                ?`CODE NOT ACCEPTED. ${remaining} ATTEMPT${remaining===1?"":"S"} LEFT.`
+                :"ADMIN ACCESS DISABLED.";
+            if(failedAdminAttempts>=3){
+                adminPanel.hidden=true;
+            }
+        }else if(error?.context?.status===404||error?.status===404){
+            adminStatus.textContent="ADMIN FUNCTION IS NOT DEPLOYED IN SUPABASE YET.";
+        }else{
+            adminStatus.textContent="ADMIN CHECK UNAVAILABLE. TRY AGAIN LATER.";
+        }
     }
 });
 

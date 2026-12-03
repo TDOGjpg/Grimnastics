@@ -21,10 +21,10 @@
 <div class="dropdown">
     <button onclick="myFunction()" class="dropbtn">MENU</button>
     <div id="myDropdown" class="dropdown-content">
-        <a href="../views/home.html">HOME</a>
-        <a href="../views/about.html">ABOUT</a>
-        <a href="../views/ogs.html">DE OG'S</a>
-        <a href="../views/manifest.html">MANIFEST</a>
+        <a href="home.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="ogs.html">DE OG'S</a>
+        <a href="manifest.html">MANIFEST</a>
     </div>
 </div>
 
@@ -171,11 +171,11 @@
     </div>
 
     <div class="account-setup" id="adminPanel">
-        <h3>ADMIN ACCESS</h3>
-        <form id="adminLoginForm">
+        <button type="button" class="post-button" id="adminToggle">ADMIN</button>
+        <form id="adminLoginForm" hidden>
             <label for="adminCode">ADMIN CODE</label>
             <input id="adminCode" name="adminCode" type="password" autocomplete="current-password" required>
-            <button type="submit" class="post-button">UNLOCK ADMIN TOOLS</button>
+            <button type="submit" class="post-button">UNLOCK</button>
         </form>
         <p class="account-setup-status" id="adminStatus" role="status" aria-live="polite"></p>
     </div>
@@ -218,11 +218,11 @@
     </div>
 
     <nav class="grim-footer-dropdown">
-        <a href="../views/home.html">HOME</a>
-        <a href="../views/about.html">ABOUT</a>
-        <a href="../views/ogs.html">DE OG'S</a>
-        <a href="../views/manifest.html">MANIFEST</a>
-        <a href="../views/forum.html">THE GRIMNASTICS CHANNEL</a>
+        <a href="home.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="ogs.html">DE OG'S</a>
+        <a href="manifest.html">MANIFEST</a>
+        <a href="forum.html">THE GRIMNASTICS CHANNEL</a>
     </nav>
 </footer>
 

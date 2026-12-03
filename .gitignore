@@ -7,3 +7,9 @@
 *.swp
 *.swo
 *~
+
+# Local forum admin secret
+cod/supabase/.env
+
+# Installed CLI dependencies
+cod/supabase/node_modules/
