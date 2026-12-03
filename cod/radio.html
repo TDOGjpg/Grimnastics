@@ -1,0 +1,965 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>THE GRIMNASTICS — RADIO</title>
+
+    <link rel="stylesheet" href="styles/main.css">
+
+    <style>
+        :root {
+            --green: #9eff00;
+            --pink: #ff0054;
+            --black: #080808;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--green);
+            font-family: 'myfont', sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* WEBSITE */
+
+        #siteFrame {
+            display: block;
+            width: 100%;
+            height: 100vh;
+            border: none;
+            background: var(--black);
+        }
+
+        /* RADIO PLAYER */
+
+        .radio-player {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 2147483647;
+            width: 310px;
+            max-width: calc(100vw - 36px);
+            background: var(--green);
+            color: var(--pink);
+            border: 2px solid var(--pink);
+            font-family: 'myfont', sans-serif;
+            box-shadow: 5px 5px 0 var(--pink);
+            transition: width .3s ease;
+        }
+
+        .radio-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 13px;
+            border-bottom: 1px solid var(--pink);
+        }
+
+        .radio-brand {
+            font-size: 19px;
+            line-height: 1;
+            letter-spacing: .04em;
+        }
+
+        .radio-collapse {
+            flex-shrink: 0;
+            background: var(--pink);
+            color: var(--green);
+            border: none;
+            width: 30px;
+            height: 30px;
+            font-family: inherit;
+            font-size: 23px;
+            line-height: 1;
+            cursor: pointer;
+            transition: transform .25s ease, background .25s ease;
+        }
+
+        .radio-collapse:hover {
+            background: var(--black);
+            transform: rotate(90deg);
+        }
+
+        .radio-content {
+            padding: 13px;
+            overflow: hidden;
+            max-height: 500px;
+            opacity: 1;
+            transition:
+                max-height .35s ease,
+                opacity .25s ease,
+                padding .35s ease;
+        }
+
+        .radio-player.collapsed .radio-content {
+            max-height: 0;
+            opacity: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .radio-player.collapsed {
+            width: 190px;
+        }
+
+        .radio-track-label {
+            font-size: 11px;
+            letter-spacing: .12em;
+            margin-bottom: 5px;
+            opacity: .75;
+        }
+
+        .radio-track-name {
+            font-size: 17px;
+            line-height: 1.15;
+            min-height: 39px;
+            overflow-wrap: anywhere;
+        }
+
+        .radio-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 10px;
+            letter-spacing: .08em;
+        }
+
+        .radio-live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .radio-dot {
+            width: 8px;
+            height: 8px;
+            flex-shrink: 0;
+            background: var(--pink);
+            border-radius: 50%;
+        }
+
+        .radio-player.playing .radio-dot {
+            animation: radio-pulse 1s infinite alternate;
+        }
+
+        @keyframes radio-pulse {
+            from { opacity: .3; transform: scale(.8); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* PROGRESS */
+
+        .radio-progress {
+            margin-top: 13px;
+        }
+
+        .radio-progress input {
+            display: block;
+            width: 100%;
+            height: 5px;
+            margin: 0;
+            appearance: none;
+            background: var(--pink);
+            cursor: pointer;
+        }
+
+        .radio-progress input::-webkit-slider-thumb {
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            background: var(--black);
+            border: 2px solid var(--pink);
+            border-radius: 0;
+        }
+
+        .radio-progress input::-moz-range-thumb {
+            width: 9px;
+            height: 9px;
+            background: var(--black);
+            border: 2px solid var(--pink);
+            border-radius: 0;
+        }
+
+        .radio-times {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+        }
+
+        /* CONTROLS */
+
+        .radio-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 13px;
+        }
+
+        .radio-controls button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+            color: var(--pink);
+            border: 1px solid var(--pink);
+            min-width: 35px;
+            height: 34px;
+            padding: 0 9px;
+            font-family: inherit;
+            font-size: 17px;
+            cursor: pointer;
+            transition:
+                background .2s ease,
+                color .2s ease,
+                transform .2s ease;
+        }
+
+        .radio-controls button:hover,
+        .radio-controls button.active {
+            background: var(--pink);
+            color: var(--green);
+        }
+
+        .radio-controls button:active {
+            transform: scale(.9);
+        }
+
+        .radio-controls .play-button {
+            flex: 1;
+            background: var(--pink);
+            color: var(--green);
+            font-size: 21px;
+        }
+
+        .radio-controls .play-button:hover {
+            background: var(--black);
+            color: var(--green);
+        }
+
+        /* VOLUME */
+
+        .radio-volume {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 13px;
+            font-size: 12px;
+        }
+
+        .radio-volume input {
+            flex: 1;
+            min-width: 0;
+            height: 4px;
+            appearance: none;
+            background: var(--pink);
+            cursor: pointer;
+        }
+
+        .radio-volume input::-webkit-slider-thumb {
+            appearance: none;
+            width: 11px;
+            height: 11px;
+            background: var(--black);
+            border: 1px solid var(--pink);
+            border-radius: 0;
+        }
+
+        .radio-volume input::-moz-range-thumb {
+            width: 9px;
+            height: 9px;
+            background: var(--black);
+            border: 1px solid var(--pink);
+            border-radius: 0;
+        }
+
+        /* FOOTER */
+
+        .grim-footer {
+            position: relative;
+            z-index: 20;
+            overflow: visible;
+            background: var(--black);
+            color: var(--green);
+            border-top: 1px solid var(--green);
+            font-family: 'myfont', sans-serif;
+        }
+
+        .grim-footer-main {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 25px;
+            padding: 16px 3%;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+        }
+
+        .grim-footer-toggle {
+            order: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--pink);
+            font-size: 13px;
+            letter-spacing: 2px;
+            transition: letter-spacing .25s ease;
+        }
+
+        .grim-footer-title {
+            order: 2;
+            font-size: clamp(13px, 2vw, 21px);
+            transition: color .25s ease, letter-spacing .25s ease;
+        }
+
+        .grim-footer-main:hover .grim-footer-title {
+            color: var(--pink);
+            letter-spacing: 1px;
+        }
+
+        .grim-footer-main:hover .grim-footer-toggle {
+            letter-spacing: 4px;
+        }
+
+        .grim-footer-plus {
+            display: inline-block;
+            font-size: 23px;
+            transition: transform .35s cubic-bezier(.2, 1, .3, 1);
+        }
+
+        /* MENU OPENS UPWARD */
+
+        .grim-footer-dropdown {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 100%;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 30px;
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 3%;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            background: var(--black);
+            border-top: 1px solid transparent;
+            transition:
+                max-height .5s ease,
+                padding .5s ease,
+                opacity .3s ease,
+                transform .4s ease,
+                visibility .3s ease,
+                border-color .3s ease;
+        }
+
+        .grim-footer.footer-open .grim-footer-dropdown {
+            max-height: 200px;
+            padding: 22px 3%;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            border-top-color: var(--green);
+        }
+
+        .grim-footer.footer-open .grim-footer-plus {
+            transform: rotate(45deg);
+        }
+
+        .grim-footer-dropdown a {
+            color: var(--green);
+            text-decoration: none;
+            font-size: clamp(14px, 2vw, 19px);
+            transition: color .2s ease, transform .2s ease;
+        }
+
+        .grim-footer-dropdown a:hover {
+            color: var(--pink);
+            transform: translateY(-3px);
+            text-shadow: 2px 0 var(--green);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            .radio-player {
+                top: 12px;
+                right: 12px;
+                width: 275px;
+                max-width: calc(100vw - 24px);
+            }
+
+            .radio-player.collapsed {
+                width: 175px;
+            }
+
+            .grim-footer-main {
+                padding: 13px 4%;
+                gap: 15px;
+            }
+
+            .grim-footer-dropdown {
+                padding-left: 4%;
+                padding-right: 4%;
+                gap: 14px 20px;
+            }
+
+            .grim-footer.footer-open .grim-footer-dropdown {
+                padding: 18px 4%;
+            }
+        }
+
+        ::selection {
+            background: var(--pink);
+            color: var(--green);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- WEBSITE -->
+    <iframe
+        id="siteFrame"
+        src="home.html"
+        title="THE GRIMNASTICS website"
+        allow="autoplay; fullscreen"
+    ></iframe>
+
+
+    <!-- RADIO PLAYER -->
+    <div class="radio-player" id="radioPlayer">
+
+        <div class="radio-header">
+            <div class="radio-brand">THE GRIMNASTICS RADIO</div>
+
+            <button
+                class="radio-collapse"
+                id="radioCollapse"
+                aria-label="Collapse radio player"
+                title="Collapse / expand"
+                type="button"
+            >−</button>
+        </div>
+
+        <div class="radio-content">
+
+            <div class="radio-track-label">NOW PLAYING</div>
+
+            <div class="radio-track-name" id="trackName">
+                Loading...
+            </div>
+
+            <div class="radio-status">
+                <div class="radio-live">
+                    <span class="radio-dot"></span>
+                    <span id="radioStatus">READY</span>
+                </div>
+
+                <span>GRIMNASTICS FM</span>
+            </div>
+
+            <div class="radio-progress">
+                <input
+                    type="range"
+                    id="progressBar"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    aria-label="Track progress"
+                >
+
+                <div class="radio-times">
+                    <span id="currentTime">0:00</span>
+                    <span id="remainingTime">-0:00</span>
+                </div>
+            </div>
+
+            <div class="radio-controls">
+                <button id="shuffleButton" title="Shuffle" aria-label="Shuffle" type="button">⤨</button>
+                <button id="previousButton" title="Previous" aria-label="Previous" type="button">|◀</button>
+                <button id="playButton" class="play-button" title="Play" aria-label="Play" type="button">▶</button>
+                <button id="nextButton" title="Next" aria-label="Next" type="button">▶|</button>
+            </div>
+
+            <div class="radio-volume">
+                <span>VOL</span>
+
+                <input
+                    type="range"
+                    id="volumeSlider"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="0.7"
+                    aria-label="Volume"
+                >
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- AUDIO -->
+    <audio id="radioAudio" preload="metadata"></audio>
+
+
+    <!-- FOOTER -->
+    <footer class="grim-footer" id="grimFooter">
+
+        <div
+            class="grim-footer-main"
+            id="footerMain"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+        >
+            <span class="grim-footer-toggle">
+                MENU
+                <span class="grim-footer-plus">+</span>
+            </span>
+
+            <span class="grim-footer-title">
+                TOGETHER WE CAN BE GRIMTASTIC.
+            </span>
+        </div>
+
+        <nav class="grim-footer-dropdown">
+            <a href="home.html">HOME</a>
+            <a href="merch.html">FASHION</a>
+            <a href="video.html">FILM</a>
+            <a href="manifest.html">MANIFEST</a>
+            <a href="forum.html">THE GRIMNASTICS CHANNEL</a>
+        </nav>
+
+    </footer>
+
+
+    <script>
+        /* =====================================
+           RADIO TRACKS
+        ===================================== */
+
+        const tracks = [
+            {
+                title: "Basement Jaxx — Where's Your Head At",
+                src: "recourse/music/Basement Jaxx - Where's Your Head At [5.1].mp3"
+            },
+            {
+                title: "Cassius — Cassius 1999",
+                src: "recourse/music/Cassius - Cassius 1999 (Radio Edit) [Official Audio].mp3"
+            },
+            {
+                title: "Mason vs Princess Superstar — Perfect (Exceeder)",
+                src: "recourse/music/Mason vs Princess Superstar - Perfect (Exceeder) [Official Music Video] [Saltburn Soundtrack].mp3"
+            },
+            {
+                title: "The Chemical Brothers — Setting Sun",
+                src: "recourse/music/The Chemical Brothers - Setting Sun (Official Music Video).mp3"
+            },
+            {
+                title: "The Prodigy — Firestarter",
+                src: "recourse/music/The Prodigy-Firestarter (high quality).mp3"
+            },
+            {
+                title: "Underworld — Born Slippy (Nuxx)",
+                src: "recourse/music/Underworld - Born Slippy (Nuxx).mp3"
+            }
+        ];
+
+
+        /* =====================================
+           ELEMENTS
+        ===================================== */
+
+        const audio = document.getElementById("radioAudio");
+        const player = document.getElementById("radioPlayer");
+        const siteFrame = document.getElementById("siteFrame");
+
+        const trackName = document.getElementById("trackName");
+        const radioStatus = document.getElementById("radioStatus");
+
+        const playButton = document.getElementById("playButton");
+        const previousButton = document.getElementById("previousButton");
+        const nextButton = document.getElementById("nextButton");
+        const shuffleButton = document.getElementById("shuffleButton");
+
+        const progressBar = document.getElementById("progressBar");
+        const currentTimeDisplay = document.getElementById("currentTime");
+        const remainingTimeDisplay = document.getElementById("remainingTime");
+
+        const volumeSlider = document.getElementById("volumeSlider");
+        const collapseButton = document.getElementById("radioCollapse");
+
+
+        /* =====================================
+           STATE
+        ===================================== */
+
+        let currentTrack = 0;
+        let shuffleEnabled = true;
+        let isSeeking = false;
+        let previousTracks = [];
+        let videoObserver = null;
+
+        audio.volume = 0.7;
+
+
+        /* =====================================
+           TIME FORMAT
+        ===================================== */
+
+        function formatTime(seconds) {
+            if (!Number.isFinite(seconds)) return "0:00";
+
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60);
+
+            return minutes + ":" + String(remainingSeconds).padStart(2, "0");
+        }
+
+
+        /* =====================================
+           PLAYBACK UI
+        ===================================== */
+
+        function updatePlaybackUI() {
+            if (audio.paused) {
+                playButton.textContent = "▶";
+                playButton.setAttribute("aria-label", "Play");
+                playButton.title = "Play";
+                player.classList.remove("playing");
+            } else {
+                playButton.textContent = "Ⅱ";
+                playButton.setAttribute("aria-label", "Pause");
+                playButton.title = "Pause";
+                player.classList.add("playing");
+            }
+        }
+
+        audio.addEventListener("play", () => {
+            radioStatus.textContent = "ON AIR";
+            updatePlaybackUI();
+        });
+
+        audio.addEventListener("pause", () => {
+            updatePlaybackUI();
+
+            if (audio.ended) return;
+
+            if (radioStatus.textContent === "ON AIR") {
+                radioStatus.textContent = "PAUSED";
+            }
+        });
+
+
+        /* =====================================
+           LOAD TRACK
+        ===================================== */
+
+        function loadTrack(index, autoplay = false) {
+            currentTrack = (index + tracks.length) % tracks.length;
+
+            const track = tracks[currentTrack];
+
+            trackName.textContent = track.title;
+
+            audio.src = track.src;
+            audio.load();
+
+            progressBar.value = 0;
+            currentTimeDisplay.textContent = "0:00";
+            remainingTimeDisplay.textContent = "-0:00";
+
+            radioStatus.textContent = "READY";
+
+            if (autoplay) {
+                playTrack();
+            } else {
+                audio.pause();
+                updatePlaybackUI();
+            }
+        }
+
+
+        /* =====================================
+           PLAY / PAUSE
+        ===================================== */
+
+        async function playTrack() {
+            try {
+                await audio.play();
+            } catch (error) {
+                radioStatus.textContent = "PLAY ERROR";
+                console.error("Radio playback error:", error);
+            }
+        }
+
+        function pauseTrack() {
+            audio.pause();
+            radioStatus.textContent = "PAUSED";
+            updatePlaybackUI();
+        }
+
+        playButton.addEventListener("click", () => {
+            if (audio.paused) {
+                playTrack();
+            } else {
+                pauseTrack();
+            }
+        });
+
+
+        /* =====================================
+           SHUFFLE AND TRACK HISTORY
+        ===================================== */
+
+        function getRandomTrack() {
+            if (tracks.length <= 1) return currentTrack;
+
+            let next;
+
+            do {
+                next = Math.floor(Math.random() * tracks.length);
+            } while (next === currentTrack);
+
+            return next;
+        }
+
+        function nextTrack() {
+            previousTracks.push(currentTrack);
+
+            if (previousTracks.length > 50) {
+                previousTracks.shift();
+            }
+
+            const next = shuffleEnabled
+                ? getRandomTrack()
+                : (currentTrack + 1) % tracks.length;
+
+            loadTrack(next, true);
+        }
+
+        function previousTrack() {
+            if (previousTracks.length > 0) {
+                loadTrack(previousTracks.pop(), true);
+            } else {
+                const previous = (currentTrack - 1 + tracks.length) % tracks.length;
+                loadTrack(previous, true);
+            }
+        }
+
+        nextButton.addEventListener("click", nextTrack);
+        previousButton.addEventListener("click", previousTrack);
+
+        shuffleButton.addEventListener("click", () => {
+            shuffleEnabled = !shuffleEnabled;
+            shuffleButton.classList.toggle("active", shuffleEnabled);
+
+            shuffleButton.title = shuffleEnabled
+                ? "Shuffle on"
+                : "Shuffle off";
+
+            shuffleButton.setAttribute(
+                "aria-label",
+                shuffleEnabled ? "Shuffle on" : "Shuffle off"
+            );
+        });
+
+        shuffleButton.classList.add("active");
+
+
+        /* =====================================
+           AUTOMATIC NEXT TRACK
+        ===================================== */
+
+        audio.addEventListener("ended", nextTrack);
+
+
+        /* =====================================
+           TRACK ERRORS
+        ===================================== */
+
+        audio.addEventListener("error", () => {
+            radioStatus.textContent = "TRACK ERROR";
+            console.error("Could not load track:", audio.src);
+        });
+
+
+        /* =====================================
+           PROGRESS BAR
+        ===================================== */
+
+        audio.addEventListener("loadedmetadata", () => {
+            if (Number.isFinite(audio.duration)) {
+                remainingTimeDisplay.textContent =
+                    "-" + formatTime(audio.duration);
+            }
+        });
+
+        audio.addEventListener("timeupdate", () => {
+            if (isSeeking || !Number.isFinite(audio.duration)) return;
+
+            progressBar.value = (audio.currentTime / audio.duration) * 100;
+
+            currentTimeDisplay.textContent = formatTime(audio.currentTime);
+
+            remainingTimeDisplay.textContent =
+                "-" + formatTime(audio.duration - audio.currentTime);
+        });
+
+        progressBar.addEventListener("input", () => {
+            isSeeking = true;
+
+            if (!Number.isFinite(audio.duration)) return;
+
+            const seekTime = (progressBar.value / 100) * audio.duration;
+
+            currentTimeDisplay.textContent = formatTime(seekTime);
+
+            remainingTimeDisplay.textContent =
+                "-" + formatTime(audio.duration - seekTime);
+        });
+
+        progressBar.addEventListener("change", () => {
+            if (Number.isFinite(audio.duration)) {
+                audio.currentTime =
+                    (progressBar.value / 100) * audio.duration;
+            }
+
+            isSeeking = false;
+        });
+
+
+        /* =====================================
+           VOLUME
+        ===================================== */
+
+        volumeSlider.addEventListener("input", () => {
+            audio.volume = Number(volumeSlider.value);
+        });
+
+
+        /* =====================================
+           COLLAPSE PLAYER
+        ===================================== */
+
+        collapseButton.addEventListener("click", () => {
+            const collapsed = player.classList.toggle("collapsed");
+
+            collapseButton.textContent = collapsed ? "+" : "−";
+
+            collapseButton.setAttribute(
+                "aria-label",
+                collapsed ? "Expand radio player" : "Collapse radio player"
+            );
+        });
+
+
+        /* =====================================
+           PAUSE RADIO WHEN VIDEO PLAYS
+        ===================================== */
+
+        function watchFrameVideos() {
+            try {
+                const frameDocument =
+                    siteFrame.contentDocument ||
+                    siteFrame.contentWindow.document;
+
+                if (!frameDocument) return;
+
+                if (videoObserver) {
+                    videoObserver.disconnect();
+                }
+
+                function attachVideoListeners() {
+                    const videos = frameDocument.querySelectorAll("video");
+
+                    videos.forEach(video => {
+                        if (video.dataset.radioListenerAttached === "true") return;
+
+                        video.dataset.radioListenerAttached = "true";
+
+                        video.addEventListener("play", () => {
+                            if (!audio.paused) {
+                                pauseTrack();
+                            }
+                        });
+                    });
+                }
+
+                attachVideoListeners();
+
+                videoObserver = new MutationObserver(attachVideoListeners);
+
+                if (frameDocument.documentElement) {
+                    videoObserver.observe(frameDocument.documentElement, {
+                        childList: true,
+                        subtree: true
+                    });
+                }
+
+            } catch (error) {
+                console.warn("Could not access videos inside the page:", error);
+            }
+        }
+
+        siteFrame.addEventListener("load", watchFrameVideos);
+
+
+        /* =====================================
+           FOOTER MENU
+        ===================================== */
+
+        const footer = document.getElementById("grimFooter");
+        const footerMain = document.getElementById("footerMain");
+
+        function toggleFooterMenu() {
+            const isOpen = footer.classList.toggle("footer-open");
+
+            footerMain.setAttribute("aria-expanded", String(isOpen));
+        }
+
+        footerMain.addEventListener("click", toggleFooterMenu);
+
+        footerMain.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                toggleFooterMenu();
+            }
+        });
+
+
+        /* =====================================
+           INITIALISE
+        ===================================== */
+
+        loadTrack(0, false);
+
+    </script>
+
+</body>
+</html>

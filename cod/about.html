@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ABOUT US — THE GRIMNASTICS</title>
+
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="js/main.js" defer></script>
+
+    <style>
+        :root {
+            --black: #080808;
+            --green: #9eff00;
+            --pink: #ff0054;
+            --white: #eeeeee;
+            --paper: #e8e4d8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--black);
+            color: var(--green);
+            font-family: myfont, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--pink);
+            color: var(--black);
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* =====================================
+           TOP MENU
+        ===================================== */
+
+        .dropdown {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .dropbtn {
+            background: var(--green);
+            color: var(--pink);
+            padding: 14px 22px;
+            font-size: 20px;
+            border: none;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .dropbtn:hover {
+            background: var(--pink);
+            color: var(--green);
+            transform: rotate(-3deg) scale(1.05);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 260px;
+            background: var(--black);
+            border: 3px solid var(--pink);
+            margin-top: 8px;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 13px 16px;
+            color: var(--green);
+            text-decoration: none;
+            font-size: 18px;
+            transition: .2s;
+        }
+
+        .dropdown-content a:hover {
+            background: var(--green);
+            color: var(--black);
+            padding-left: 25px;
+        }
+
+        .show {
+            display: block;
+        }
+
+        /* =====================================
+           LANGUAGE SWITCH
+        ===================================== */
+
+        .language-switch {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10001;
+            display: flex;
+            gap: 5px;
+            padding: 5px;
+            background: var(--black);
+            border: 2px solid var(--pink);
+        }
+
+        .language-switch button {
+            border: none;
+            background: transparent;
+            color: var(--green);
+            padding: 8px 13px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .language-switch button:hover,
+        .language-switch button.active {
+            background: var(--green);
+            color: var(--black);
+        }
+
+        /* =====================================
+           PAGE INTRO / ZINE HEADER
+        ===================================== */
+
+        .zine-page {
+            overflow: hidden;
+        }
+
+        .zine-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 115px 5vw 16px;
+            border-bottom: 1px solid var(--green);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .zine-topline span:last-child {
+            color: var(--pink);
+            text-align: right;
+        }
+
+        /* =====================================
+           HERO COLLAGE
+        ===================================== */
+
+        .about-hero {
+            min-height: 760px;
+            padding: 70px 6vw 90px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            isolation: isolate;
+        }
+
+        .hero-background-word {
+            position: absolute;
+            top: 10%;
+            right: -3%;
+            color: #171717;
+            font-size: clamp(150px, 28vw, 430px);
+            line-height: .7;
+            letter-spacing: -.12em;
+            z-index: -1;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .hero-kicker {
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: var(--green);
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-kicker::before {
+            content: "";
+            width: 35px;
+            height: 2px;
+            background: var(--pink);
+        }
+
+        .hero-title-wrap {
+            position: relative;
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(85px, 17vw, 245px);
+            line-height: .72;
+            letter-spacing: -.105em;
+            margin: 0;
+            color: var(--pink);
+            position: relative;
+            z-index: 2;
+            transition: transform .4s ease, color .4s ease;
+        }
+
+        .about-hero h1:hover {
+            color: var(--green);
+            transform: skew(-4deg, 1deg);
+        }
+
+        .hero-title-outline {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--green);
+            opacity: .7;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-subtitle {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+            margin-top: 70px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero-subtitle p {
+            font-size: clamp(20px, 2.5vw, 35px);
+            line-height: 1.05;
+            max-width: 430px;
+            margin: 0;
+        }
+
+        .hero-edition {
+            font-size: 13px;
+            line-height: 1.5;
+            text-align: right;
+            color: var(--pink);
+            letter-spacing: 1px;
+        }
+
+        /* STICKERS */
+
+        .sticker {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .sticker-round {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            background: var(--green);
+            color: var(--black);
+            font-size: 18px;
+            line-height: .95;
+            transform: rotate(12deg);
+            top: 17%;
+            right: 12%;
+            box-shadow: 5px 7px 0 var(--pink);
+            animation: sticker-float 5s ease-in-out infinite;
+        }
+
+        .sticker-round span {
+            display: block;
+            font-size: 30px;
+            margin-top: 5px;
+        }
+
+        .sticker-star {
+            top: 55%;
+            right: 8%;
+            color: var(--pink);
+            font-size: 100px;
+            transform: rotate(12deg);
+            animation: star-turn 18s linear infinite;
+        }
+
+        .sticker-note {
+            position: absolute;
+            bottom: 20%;
+            left: 53%;
+            background: var(--paper);
+            color: var(--black);
+            padding: 12px 20px;
+            font-size: 17px;
+            transform: rotate(-7deg);
+            box-shadow: 4px 5px 0 var(--pink);
+            z-index: 5;
+        }
+
+        @keyframes sticker-float {
+            0%, 100% { transform: rotate(12deg) translateY(0); }
+            50% { transform: rotate(17deg) translateY(-12px); }
+        }
+
+        @keyframes star-turn {
+            to { transform: rotate(372deg); }
+        }
+
+        /* =====================================
+           MOVING STRIP
+        ===================================== */
+
+        .zine-marquee {
+            background: var(--pink);
+            color: var(--black);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 13px 0;
+            transform: rotate(-1deg) scale(1.02);
+            position: relative;
+            z-index: 10;
+            border-top: 2px solid var(--black);
+            border-bottom: 2px solid var(--black);
+        }
+
+        .zine-marquee-track {
+            display: inline-flex;
+            width: max-content;
+            animation: zine-scroll 28s linear infinite;
+        }
+
+        .zine-marquee-track span {
+            font-size: clamp(19px, 2.5vw, 31px);
+            padding-right: 35px;
+        }
+
+        @keyframes zine-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* =====================================
+           INTRO STORY
+        ===================================== */
+
+        .story-section {
+            background: var(--green);
+            color: var(--black);
+            padding: 130px 7vw 145px;
+            position: relative;
+        }
+
+        .story-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--black);
+            padding-bottom: 15px;
+            margin-bottom: 70px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .story-topline span:last-child {
+            color: var(--pink);
+        }
+
+        .story-heading {
+            font-size: clamp(65px, 12vw, 165px);
+            line-height: .76;
+            letter-spacing: -.09em;
+            margin: 0 0 100px;
+            color: var(--pink);
+            max-width: 1100px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .story-heading .heading-second {
+            display: inline-block;
+            margin-left: 15%;
+            color: var(--black);
+            transform: rotate(-2deg);
+        }
+
+        .story-layout {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 9vw;
+            align-items: start;
+        }
+
+        .story-aside {
+            position: sticky;
+            top: 100px;
+        }
+
+        .story-aside-card {
+            background: var(--black);
+            color: var(--green);
+            padding: 25px;
+            transform: rotate(-3deg);
+            box-shadow: 9px 10px 0 var(--pink);
+            max-width: 300px;
+        }
+
+        .story-aside-card .card-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--pink);
+            margin-bottom: 25px;
+        }
+
+        .story-aside-card .card-big {
+            font-size: clamp(45px, 6vw, 75px);
+            line-height: .8;
+            letter-spacing: -.07em;
+        }
+
+        .story-aside-card .card-bottom {
+            border-top: 1px solid var(--green);
+            margin-top: 35px;
+            padding-top: 12px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .story-copy {
+            max-width: 760px;
+        }
+
+        .story-copy p {
+            font-size: clamp(21px, 2.4vw, 34px);
+            line-height: 1.17;
+            margin: 0 0 35px;
+            transition: transform .25s ease, color .25s ease;
+        }
+
+        .story-copy p:hover {
+            color: var(--pink);
+            transform: translateX(8px);
+        }
+
+        .story-copy .story-highlight {
+            font-size: clamp(38px, 5vw, 70px);
+            line-height: .95;
+            color: var(--pink);
+            margin-top: 65px;
+            transform: rotate(-2deg);
+        }
+
+        /* =====================================
+           THE TWO GOONS
+        ===================================== */
+
+        .people-section {
+            padding: 125px 6vw 145px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .people-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+            margin-bottom: 90px;
+        }
+
+        .people-header h2 {
+            font-size: clamp(55px, 10vw, 135px);
+            line-height: .78;
+            letter-spacing: -.09em;
+            margin: 0;
+            color: var(--green);
+        }
+
+        .people-header p {
+            color: var(--pink);
+            font-size: 16px;
+            max-width: 230px;
+            line-height: 1.2;
+            margin: 0 0 5px;
+        }
+
+        .people-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7vw;
+            align-items: start;
+        }
+
+        .person-card {
+            position: relative;
+            min-height: 470px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            transition: transform .35s ease;
+        }
+
+        .person-card:hover {
+            transform: translateY(-10px) rotate(-1deg);
+        }
+
+        .person-card:first-child {
+            background: var(--pink);
+            color: var(--black);
+            transform: rotate(-2deg);
+        }
+
+        .person-card:first-child:hover {
+            transform: rotate(0deg) translateY(-10px);
+        }
+
+        .person-card:last-child {
+            background: var(--paper);
+            color: var(--black);
+            transform: rotate(2deg);
+            margin-top: 90px;
+        }
+
+        .person-card:last-child:hover {
+            transform: rotate(0deg) translateY(-10px);
+        }
+
+        .person-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .person-number {
+            font-size: 15px;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .person-name {
+            font-size: clamp(50px, 8vw, 105px);
+            line-height: .75;
+            letter-spacing: -.09em;
+            margin: 80px 0 30px;
+            overflow-wrap: anywhere;
+        }
+
+        .person-nickname {
+            font-size: clamp(20px, 3vw, 35px);
+            line-height: 1;
+            color: var(--black);
+            border-top: 2px solid currentColor;
+            padding-top: 15px;
+        }
+
+        .person-card:last-child .person-nickname {
+            color: var(--pink);
+        }
+
+        .person-stamp {
+            position: absolute;
+            right: 25px;
+            bottom: 90px;
+            border: 3px solid currentColor;
+            padding: 10px 14px;
+            font-size: 12px;
+            transform: rotate(-12deg);
+            opacity: .8;
+        }
+
+        /* PORTRAITS: NATURAL IMAGE DIMENSIONS, NO CROPPING */
+
+        .person-photo {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            object-position: center;
+            margin: 24px 0 8px;
+            border: 2px solid currentColor;
+            background: rgba(8, 8, 8, .08);
+            transition: filter .35s ease, transform .35s ease, border-radius .35s ease;
+        }
+
+        .person-card:hover .person-photo {
+            filter: contrast(1.08) saturate(1.12);
+            border-radius: 0 24px 0 24px;
+        }
+
+        /* The stamp stays outside the photo area. */
+
+        .person-stamp {
+            position: relative;
+            right: auto;
+            bottom: auto;
+            align-self: flex-end;
+            margin-top: 20px;
+        }
+
+        .people-footnote {
+            margin-top: 110px;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            color: var(--green);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* =====================================
+           THE WAY WE WORK
+        ===================================== */
+
+        .way-section {
+            background: var(--paper);
+            color: var(--black);
+            padding: 130px 7vw;
+            position: relative;
+        }
+
+        .way-topline {
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: var(--pink);
+            margin-bottom: 60px;
+        }
+
+        .way-title {
+            font-size: clamp(55px, 11vw, 150px);
+            line-height: .78;
+            letter-spacing: -.09em;
+            margin: 0;
+            max-width: 1100px;
+        }
+
+        .way-title span {
+            color: var(--pink);
+            display: inline-block;
+            transform: rotate(-3deg);
+        }
+
+        .way-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10vw;
+            margin-top: 100px;
+            align-items: start;
+        }
+
+        .way-big-note {
+            background: var(--green);
+            padding: 30px;
+            transform: rotate(3deg);
+            box-shadow: 8px 8px 0 var(--pink);
+            font-size: clamp(30px, 4vw, 55px);
+            line-height: .9;
+            max-width: 430px;
+        }
+
+        .way-copy {
+            font-size: clamp(20px, 2.2vw, 29px);
+            line-height: 1.2;
+            max-width: 650px;
+        }
+
+        .way-copy p {
+            margin: 0 0 30px;
+        }
+
+        .way-copy .way-last {
+            color: var(--pink);
+            font-size: clamp(28px, 4vw, 48px);
+            line-height: 1;
+            margin-top: 50px;
+        }
+
+        /* =====================================
+           LITTLE TIMELINE
+        ===================================== */
+
+        .timeline-section {
+            padding: 130px 7vw 150px;
+            background: var(--black);
+            position: relative;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+            margin-bottom: 85px;
+        }
+
+        .timeline-header h2 {
+            font-size: clamp(55px, 10vw, 130px);
+            line-height: .8;
+            letter-spacing: -.09em;
+            margin: 0;
+            color: var(--pink);
+        }
+
+        .timeline-header span {
+            font-size: 13px;
+            color: var(--green);
+            text-align: right;
+        }
+
+        .timeline {
+            border-top: 1px solid var(--green);
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 100px 1fr 1.2fr;
+            gap: 30px;
+            align-items: start;
+            padding: 35px 0;
+            border-bottom: 1px solid #444;
+            transition: padding .25s ease, background .25s ease;
+        }
+
+        .timeline-item:hover {
+            padding-left: 15px;
+            background: #111;
+        }
+
+        .timeline-number {
+            color: var(--pink);
+            font-size: 20px;
+        }
+
+        .timeline-item h3 {
+            font-size: clamp(24px, 3vw, 40px);
+            line-height: .95;
+            margin: 0;
+            color: var(--green);
+        }
+
+        .timeline-item p {
+            font-size: 17px;
+            line-height: 1.25;
+            margin: 0;
+            color: var(--paper);
+            max-width: 500px;
+        }
+
+        /* =====================================
+           FINAL COLLAGE
+        ===================================== */
+
+        .final-section {
+            background: var(--pink);
+            color: var(--black);
+            padding: 120px 6vw 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-topline {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 65px;
+        }
+
+        .final-title {
+            font-size: clamp(70px, 15vw, 205px);
+            line-height: .72;
+            letter-spacing: -.11em;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+            transition: .35s;
+        }
+
+        .final-title:hover {
+            color: var(--green);
+            transform: skew(-4deg);
+        }
+
+        .final-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+            margin-top: 100px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .final-bottom p {
+            font-size: clamp(20px, 2.4vw, 32px);
+            line-height: 1.15;
+            max-width: 520px;
+            margin: 0;
+        }
+
+        .final-symbol {
+            font-size: clamp(80px, 13vw, 170px);
+            line-height: .7;
+            transform: rotate(15deg);
+            transition: transform .4s ease;
+        }
+
+        .final-symbol:hover {
+            transform: rotate(195deg) scale(1.15);
+        }
+
+        .final-background {
+            position: absolute;
+            bottom: -80px;
+            right: -30px;
+            font-size: clamp(180px, 30vw, 420px);
+            line-height: .7;
+            color: rgba(8, 8, 8, .08);
+            pointer-events: none;
+        }
+
+        /* =====================================
+           SCROLL REVEAL
+        ===================================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .grim-footer {
+            background: var(--black);
+            color: var(--green);
+            font-family: myfont, sans-serif;
+            border-top: 1px solid var(--green);
+            position: relative;
+            z-index: 20;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column-reverse;
+        }
+
+        .grim-footer-main {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 16px 3%;
+            cursor: pointer;
+            gap: 25px;
+            flex-shrink: 0;
+        }
+
+        .grim-footer-title {
+            font-size: clamp(13px, 2vw, 21px);
+            transition: color .25s ease, letter-spacing .25s ease;
+            order: 2;
+        }
+
+        .grim-footer-main:hover .grim-footer-title {
+            color: var(--pink);
+            letter-spacing: 1px;
+        }
+
+        .grim-footer-toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--pink);
+            font-size: 13px;
+            letter-spacing: 2px;
+            transition: letter-spacing .25s ease;
+            order: 1;
+        }
+
+        .grim-footer-main:hover .grim-footer-toggle {
+            letter-spacing: 4px;
+        }
+
+        .grim-footer-plus {
+            display: inline-block;
+            font-size: 23px;
+            transition: transform .35s cubic-bezier(.2, 1, .3, 1);
+        }
+
+        .grim-footer-dropdown {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 30px;
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 3%;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: max-height .5s ease, padding .5s ease, opacity .3s ease, transform .4s ease;
+        }
+
+        .grim-footer.footer-open .grim-footer-dropdown {
+            max-height: 200px;
+            padding: 12px 3% 22px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .grim-footer.footer-open .grim-footer-plus {
+            transform: rotate(45deg);
+        }
+
+        .grim-footer-dropdown a {
+            color: var(--green);
+            text-decoration: none;
+            font-size: clamp(14px, 2vw, 19px);
+            transition: color .2s ease, transform .2s ease;
+        }
+
+        .grim-footer-dropdown a:hover {
+            color: var(--pink);
+            transform: translateY(-3px);
+        }
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 900px) {
+
+            .story-layout {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .story-aside {
+                position: static;
+            }
+
+            .way-content {
+                grid-template-columns: 1fr;
+                gap: 65px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 70px 1fr;
+            }
+
+            .timeline-item p {
+                grid-column: 2;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .language-switch {
+                top: 12px;
+                left: auto;
+                right: 12px;
+                transform: none;
+            }
+
+            .language-switch button {
+                padding: 7px 10px;
+                font-size: 13px;
+            }
+
+            .dropdown {
+                top: 12px;
+                left: 12px;
+            }
+
+            .zine-topline {
+                padding: 100px 5vw 14px;
+                font-size: 9px;
+            }
+
+            .about-hero {
+                min-height: 620px;
+                padding: 80px 6vw;
+            }
+
+            .about-hero h1 {
+                font-size: clamp(75px, 18vw, 130px);
+                line-height: .78;
+            }
+
+            .hero-title-outline {
+                top: 7px;
+                left: 7px;
+            }
+
+            .hero-background-word {
+                top: 20%;
+                font-size: 190px;
+            }
+
+            .hero-subtitle {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-top: 55px;
+            }
+
+            .hero-edition {
+                align-self: flex-end;
+            }
+
+            .sticker-round {
+                width: 85px;
+                height: 85px;
+                font-size: 13px;
+                right: 7%;
+                top: 13%;
+            }
+
+            .sticker-round span {
+                font-size: 20px;
+            }
+
+            .sticker-star {
+                font-size: 65px;
+                right: 5%;
+                top: 60%;
+            }
+
+            .sticker-note {
+                left: 40%;
+                bottom: 16%;
+                font-size: 12px;
+            }
+
+            .story-section {
+                padding: 85px 6vw 100px;
+            }
+
+            .story-topline {
+                font-size: 10px;
+                margin-bottom: 55px;
+            }
+
+            .story-heading {
+                font-size: clamp(60px, 15vw, 100px);
+                margin-bottom: 70px;
+            }
+
+            .story-heading .heading-second {
+                margin-left: 5%;
+            }
+
+            .story-layout {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .story-aside {
+                position: static;
+            }
+
+            .story-aside-card {
+                max-width: 230px;
+            }
+
+            .story-copy p {
+                font-size: 23px;
+            }
+
+            .people-section {
+                padding: 90px 6vw 100px;
+            }
+
+            .people-header {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 65px;
+            }
+
+            .people-header p {
+                align-self: flex-end;
+            }
+
+            .people-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .person-card {
+                min-height: 380px;
+                padding: 25px;
+            }
+
+            .person-card:last-child {
+                margin-top: 0;
+            }
+
+            .person-name {
+                font-size: clamp(55px, 15vw, 90px);
+            }
+
+            .person-photo {
+                width: 100%;
+                height: auto;
+                max-height: none;
+                object-fit: contain;
+            }
+
+            .people-footnote {
+                flex-direction: column;
+                margin-top: 70px;
+            }
+
+            .way-section {
+                padding: 90px 6vw;
+            }
+
+            .way-content {
+                grid-template-columns: 1fr;
+                gap: 65px;
+                margin-top: 70px;
+            }
+
+            .way-big-note {
+                max-width: 310px;
+            }
+
+            .timeline-section {
+                padding: 90px 6vw 110px;
+            }
+
+            .timeline-header {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 55px;
+            }
+
+            .timeline-header span {
+                align-self: flex-end;
+            }
+
+            .timeline-item {
+                grid-template-columns: 45px 1fr;
+                gap: 15px;
+                padding: 28px 0;
+            }
+
+            .timeline-item p {
+                grid-column: 2;
+                font-size: 16px;
+                margin-top: 5px;
+            }
+
+            .final-section {
+                padding: 85px 6vw 50px;
+            }
+
+            .final-topline {
+                font-size: 10px;
+                margin-bottom: 55px;
+            }
+
+            .final-title {
+                font-size: clamp(65px, 17vw, 120px);
+            }
+
+            .final-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-top: 75px;
+            }
+
+            .final-symbol {
+                align-self: flex-end;
+            }
+
+            .grim-footer {
+                flex-direction: column-reverse;
+            }
+
+            .grim-footer-main {
+                padding: 13px 4%;
+                gap: 15px;
+            }
+
+            .grim-footer-dropdown {
+                padding-left: 4%;
+                padding-right: 4%;
+                gap: 14px 20px;
+            }
+
+            .grim-footer.footer-open .grim-footer-dropdown {
+                padding: 12px 4% 22px;
+            }
+        }
+
+        @media (max-width: 420px) {
+
+            .zine-topline span:last-child {
+                max-width: 120px;
+            }
+
+            .about-hero h1 {
+                font-size: 72px;
+            }
+
+            .hero-subtitle p {
+                font-size: 20px;
+            }
+
+            .person-card {
+                min-height: 330px;
+            }
+
+            .person-name {
+                font-size: 53px;
+            }
+
+            .timeline-item h3 {
+                font-size: 25px;
+            }
+
+            .final-topline {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+
+    <style id="grimnastics-responsive-refinement">
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            scroll-padding-top: 76px;
+        }
+
+        img, video, iframe, canvas, svg {
+            max-width: 100%;
+        }
+
+        @media (max-width: 700px) {
+
+            *, *::before, *::after {
+                min-width: 0;
+            }
+
+            html, body {
+                width: 100%;
+                max-width: 100%;
+                overflow-x: clip;
+            }
+
+            body {
+                font-size: 16px;
+                -webkit-text-size-adjust: 100%;
+            }
+
+            main, header, footer, section, article, nav, aside,
+            .container, .wrapper, .page, .content, .inner {
+                max-width: 100%;
+            }
+
+            img, video, iframe, canvas {
+                height: auto;
+            }
+
+            img {
+                object-fit: contain;
+            }
+
+            video, iframe {
+                display: block;
+            }
+
+            p, li, a, button, label, figcaption, blockquote,
+            .description, .caption, .subtitle {
+                overflow-wrap: anywhere;
+                word-break: normal;
+            }
+
+            input, select, textarea, button {
+                max-width: 100%;
+                font: inherit;
+            }
+
+            input, select, textarea {
+                font-size: 16px !important;
+            }
+
+            button, a, input[type="button"], input[type="submit"] {
+                -webkit-tap-highlight-color: transparent;
+                touch-action: manipulation;
+            }
+
+            h1 {
+                max-width: 100%;
+                overflow-wrap: anywhere;
+                line-height: .95;
+            }
+
+            h2, h3, h4 {
+                max-width: 100%;
+                overflow-wrap: anywhere;
+                line-height: 1.05;
+            }
+
+            .grid, .gallery, .image-grid, .video-grid, .fashion-grid,
+            .film-grid, .archive-grid, .card-grid, .cards,
+            .columns, .row, .flex-row {
+                max-width: 100%;
+            }
+
+            .dropdown-content {
+                max-width: calc(100vw - 24px);
+                max-height: min(70vh, 520px);
+                overflow-y: auto;
+                overscroll-behavior: contain;
+            }
+
+            .dropdown-content a {
+                min-height: 42px;
+                display: flex;
+                align-items: center;
+            }
+
+            .grim-footer, footer {
+                max-width: 100%;
+            }
+
+            .grim-footer-dropdown,
+            .footer-links,
+            .footer-nav {
+                flex-wrap: wrap;
+                max-width: 100%;
+            }
+
+            .media, .embed, .video-container, .image-container {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            * {
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            html {
+                scroll-padding-top: 64px;
+            }
+
+            body {
+                font-size: 15px;
+            }
+
+            h1 {
+                font-size: clamp(2rem, 11vw, 4.5rem);
+            }
+
+            h2 {
+                font-size: clamp(1.6rem, 8vw, 3.2rem);
+            }
+
+            h3 {
+                font-size: clamp(1.2rem, 6vw, 2rem);
+            }
+
+            .dropdown-content {
+                max-width: calc(100vw - 24px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            @media (max-width: 700px) {
+                html { scroll-behavior: auto; }
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- LANGUAGE SWITCH -->
+
+    <div class="language-switch" aria-label="Choose language">
+        <button type="button" id="language-en" onclick="setLanguage('en')">EN</button>
+        <button type="button" id="language-nl" onclick="setLanguage('nl')">NL</button>
+    </div>
+
+    <!-- TOP MENU -->
+
+    <div class="dropdown">
+        <button onclick="toggleMenu()" class="dropbtn" data-i18n="menu">MENU</button>
+
+        <div id="myDropdown" class="dropdown-content">
+            <a href="home.html" data-i18n="navHome">HOME</a>
+            <a href="ogs.html" data-i18n="navOgs">DE OG'S</a>
+            <a href="manifest.html" data-i18n="navManifest">MANIFEST</a>
+            <a href="forum.html" data-i18n="navChannel">THE GRIMNASTICS CHANNEL</a>
+        </div>
+    </div>
+
+    <main class="zine-page">
+
+        <!-- ZINE HEADER -->
+
+        <div class="zine-topline">
+            <span data-i18n="toplineLeft">THE GRIMNASTICS / ABOUT US</span>
+            <span data-i18n="toplineRight">TWO PEOPLE. ONE BIG MESS.</span>
+        </div>
+
+        <!-- HERO -->
+
+        <section class="about-hero">
+
+            <div class="hero-background-word">GRIM</div>
+
+            <div class="hero-kicker" data-i18n="heroKicker">
+                A LITTLE INTRODUCTION
+            </div>
+
+            <div class="hero-title-wrap">
+
+                <h1 data-i18n="heroTitle">
+                    ABOUT<br>
+                    US.
+                </h1>
+
+                <div class="about-hero h1 hero-title-outline" aria-hidden="true">
+                    ABOUT<br>
+                    US.
+                </div>
+
+            </div>
+
+            <div class="sticker sticker-round">
+                NOT<br>YOUR<br>AVERAGE
+                <span>✳︎</span>
+            </div>
+
+            <div class="sticker sticker-star">✳︎</div>
+
+            <div class="sticker-note" data-i18n="heroNote">
+                made by two goons.
+            </div>
+
+            <div class="hero-subtitle">
+
+                <p data-i18n="heroCopy">
+                    TWO GOONS.<br>
+                    TOO MANY PLANS.<br>
+                    NOT ENOUGH TIME.
+                </p>
+
+                <div class="hero-edition" data-i18n="heroEdition">
+                    THE GRIMNASTICS<br>
+                    PERSONAL FILE 001<br>
+                    EST. 2025
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MOVING STRIP -->
+
+        <div class="zine-marquee">
+
+            <div class="zine-marquee-track">
+                <span data-i18n="marquee">ITS THE NASTY GRIM ON YOUR SCREEN ✳︎</span>
+                <span data-i18n="marquee">ITS THE NASTY GRIM ON YOUR SCREEN ✳︎</span>
+                <span data-i18n="marquee">ITS THE NASTY GRIM ON YOUR SCREEN ✳︎</span>
+                <span data-i18n="marquee">ITS THE NASTY GRIM ON YOUR SCREEN ✳︎</span>
+                <span data-i18n="marquee">ITS THE NASTY GRIM ON YOUR SCREEN ✳︎</span>
+                <span data-i18n="marquee">ITS THE NASTY GRIM ON YOUR SCREEN ✳︎</span>
+            </div>
+
+        </div>
+
+        <!-- OUR STORY -->
+
+        <section class="story-section">
+
+            <div class="story-topline">
+                <span data-i18n="storyLabel">01 / THE INTRODUCTION</span>
+                <span data-i18n="storySideLabel">A STORY ABOUT TWO GOONS</span>
+            </div>
+
+            <h2 class="story-heading reveal">
+                <span data-i18n="storyHeadingOne">WADDUP.</span><br>
+                <span class="heading-second" data-i18n="storyHeadingTwo">WELCOME.</span>
+            </h2>
+
+            <div class="story-layout">
+
+                <aside class="story-aside reveal">
+
+                    <div class="story-aside-card">
+
+                        <div class="card-label" data-i18n="cardLabel">
+                            THE GRIMNASTICS
+                        </div>
+
+                        <div class="card-big">
+                            TWO<br>GOONS.
+                        </div>
+
+                        <div class="card-bottom">
+                            <span>EST. 2025</span>
+                            <span>✳︎ 001</span>
+                        </div>
+
+                    </div>
+
+                </aside>
+
+                <div class="story-copy">
+
+                    <p data-i18n="introOne">
+                        Welcome to The GRIMNASTICS.
+                    </p>
+
+                    <p data-i18n="introTwo">
+                        We're two goons with too many plans and finally the skills to make them happen.
+                    </p>
+
+                    <p data-i18n="introThree">
+                        Videos, shirts, art and everything we think is cool. We think in scenes, images and aesthetics, and throw together everything that inspires us.
+                    </p>
+
+                    <p data-i18n="introFour">
+                        Streetwear. Basketball. Anime. Art. Film. Internet culture.
+                    </p>
+
+                    <p data-i18n="introFive">
+                        We've said it for long enough: "Bro, we should make this someday."
+                    </p>
+
+                    <p data-i18n="introSix">
+                        That someday is now.
+                    </p>
+
+                    <p data-i18n="introSeven">
+                        Maybe it'll be cool, maybe it'll be weird. Maybe it'll be both.
+                    </p>
+
+                    <p class="story-highlight" data-i18n="introHighlight">
+                        You haven't seen the last of The GRIMNASTICS.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- THE TWO PEOPLE -->
+
+        <section class="people-section">
+
+            <div class="people-header reveal">
+
+                <h2 data-i18n="peopleHeading">
+                    THE TWO<br>
+                    GOONS.
+                </h2>
+
+                <p data-i18n="peopleIntro">
+                    Every good idea starts somewhere. Ours started with two people.
+                </p>
+
+            </div>
+
+            <div class="people-grid">
+
+                <!-- TIEGO -->
+
+                <article class="person-card reveal">
+
+                    <div class="person-card-top">
+                        <span data-i18n="personLabel">THE PEOPLE BEHIND IT</span>
+                        <span class="person-number">01</span>
+                    </div>
+
+                    <img
+                        class="person-photo"
+                        src="recourse/tiego.jpg"
+                        alt="Tygo Nas"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <div>
+                        <h3 class="person-name">TIEGO</h3>
+
+                        <div class="person-nickname">
+                            TYGO NAS
+                        </div>
+                    </div>
+
+                    <div class="person-stamp" data-i18n="personStamp">
+                        ONE HALF<br>OF THE GRIM
+                    </div>
+
+                </article>
+
+                <!-- RIM THE GRIM -->
+
+                <article class="person-card reveal">
+
+                    <div class="person-card-top">
+                        <span data-i18n="personLabel">THE PEOPLE BEHIND IT</span>
+                        <span class="person-number">02</span>
+                    </div>
+
+                    <img
+                        class="person-photo"
+                        src="recourse/Rim.jpg"
+                        alt="Redmar Alkema"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <div>
+                        <h3 class="person-name">RIM THE<br>GRIM</h3>
+
+                        <div class="person-nickname">
+                            REDMAR ALKEMA
+                        </div>
+                    </div>
+
+                    <div class="person-stamp" data-i18n="personStamp">
+                        ONE HALF<br>OF THE GRIM
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="people-footnote">
+                <span data-i18n="peopleFootLeft">TWO DIFFERENT BRAINS.</span>
+                <span data-i18n="peopleFootRight">ONE SHARED PROJECT. ✳︎</span>
+            </div>
+
+        </section>
+
+        <!-- THE WAY WE THINK -->
+
+        <section class="way-section">
+
+            <div class="way-topline" data-i18n="wayLabel">
+                02 / THE WAY WE THINK
+            </div>
+
+            <h2 class="way-title reveal" data-i18n="wayTitle">
+                NO BIG<br>
+                <span>PLAN.</span><br>
+                JUST BIG<br>
+                IDEAS.
+            </h2>
+
+            <div class="way-content">
+
+                <div class="way-big-note reveal" data-i18n="wayNote">
+                    A LITTLE BIT OF EVERYTHING.
+                    A LOT OF SOMETHING.
+                </div>
+
+                <div class="way-copy reveal">
+
+                    <p data-i18n="wayCopyOne">
+                        We make what we want to make. We try things out. We see where it ends up.
+                    </p>
+
+                    <p data-i18n="wayCopyTwo">
+                        There isn't one fixed direction or one big master plan. The fun is in discovering what happens when ideas meet.
+                    </p>
+
+                    <p class="way-last" data-i18n="wayCopyThree">
+                        THE PROCESS IS PART OF THE POINT.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LITTLE TIMELINE -->
+
+        <section class="timeline-section">
+
+            <div class="timeline-header reveal">
+
+                <h2 data-i18n="timelineHeading">
+                    HOW DID<br>
+                    WE GET HERE?
+                </h2>
+
+                <span data-i18n="timelineSubheading">
+                    A VERY SHORT<br>
+                    HISTORY.
+                </span>
+
+            </div>
+
+            <div class="timeline">
+
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-number">01 /</div>
+
+                    <h3 data-i18n="timelineTitleOne">
+                        THE IDEA
+                    </h3>
+
+                    <p data-i18n="timelineCopyOne">
+                        "Bro, we should make this someday." A sentence that kept coming back.
+                    </p>
+
+                </article>
+
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-number">02 /</div>
+
+                    <h3 data-i18n="timelineTitleTwo">
+                        TOO MANY PLANS
+                    </h3>
+
+                    <p data-i18n="timelineCopyTwo">
+                        Ideas kept piling up. Different interests, different plans, and plenty of things to try.
+                    </p>
+
+                </article>
+
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-number">03 /</div>
+
+                    <h3 data-i18n="timelineTitleThree">
+                        LET'S DO IT.
+                    </h3>
+
+                    <p data-i18n="timelineCopyThree">
+                        At some point, talking about it wasn't enough anymore. Time to actually make things.
+                    </p>
+
+                </article>
+
+                <article class="timeline-item reveal">
+
+                    <div class="timeline-number">04 /</div>
+
+                    <h3 data-i18n="timelineTitleFour">
+                        HERE WE ARE.
+                    </h3>
+
+                    <p data-i18n="timelineCopyFour">
+                        The GRIMNASTICS is here. Still growing, still changing, and definitely not finished.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- FINAL COLLAGE -->
+
+        <section class="final-section">
+
+            <div class="final-background">✳︎</div>
+
+            <div class="final-topline">
+                <span data-i18n="finalLabel">03 / END OF INTRODUCTION</span>
+                <span>THE GRIMNASTICS © 2026</span>
+            </div>
+
+            <h2 class="final-title reveal" data-i18n="finalTitle">
+                MAKE<br>
+                SOME<br>
+                NOISE.
+            </h2>
+
+            <div class="final-bottom">
+
+                <p data-i18n="finalCopy">
+                    The GRIMNASTICS is a work in progress. Always learning, always making, always figuring things out. Stick around.
+                </p>
+
+                <div class="final-symbol">✳︎</div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- SHARED FOOTER -->
+
+    <footer class="grim-footer">
+
+        <div class="grim-footer-main">
+
+            <span class="grim-footer-toggle">
+                <span data-i18n="footerMenu">MENU</span>
+                <span class="grim-footer-plus">+</span>
+            </span>
+
+            <span class="grim-footer-title" data-i18n="footerTitle">
+                TOGETHER WE CAN BE GRIMTASTIC.
+            </span>
+
+        </div>
+
+        <nav class="grim-footer-dropdown">
+            <a href="home.html" data-i18n="footerHome">HOME</a>
+            <a href="about.html" data-i18n="footerAbout">ABOUT</a>
+            <a href="ogs.html" data-i18n="footerOgs">DE OG'S</a>
+            <a href="manifest.html" data-i18n="footerManifest">MANIFEST</a>
+            <a href="forum.html" data-i18n="footerChannel">THE GRIMNASTICS CHANNEL</a>
+        </nav>
+
+    </footer>
+
+    <script>
+
+        const translations = {
+
+            en: {
+
+                menu: "MENU",
+                navHome: "HOME",
+                navAbout: "ABOUT",
+                navOgs: "THE OG'S",
+                navManifest: "MANIFEST",
+                navChannel: "THE GRIMNASTICS CHANNEL",
+
+                toplineLeft: "THE GRIMNASTICS / ABOUT US",
+                toplineRight: "TWO PEOPLE. ONE BIG MESS.",
+
+                heroKicker: "A LITTLE INTRODUCTION",
+                heroTitle: "ABOUT<br>US.",
+                heroNote: "made by two goons.",
+                heroCopy: "TWO GOONS.<br>TOO MANY PLANS.<br>NOT ENOUGH TIME.",
+                heroEdition: "THE GRIMNASTICS<br>PERSONAL FILE 001<br>EST. 2025",
+
+                marquee: "ITS THE NASTY GRIM ON YOUR SCREEN ✳︎",
+
+                storyLabel: "01 / THE INTRODUCTION",
+                storySideLabel: "A STORY ABOUT TWO GOONS",
+                storyHeadingOne: "WADDUP.",
+                storyHeadingTwo: "WELCOME.",
+                cardLabel: "THE GRIMNASTICS",
+
+                introOne: "Welcome to The GRIMNASTICS.",
+                introTwo: "We're two goons with too many plans and finally the skills to make them happen.",
+                introThree: "Videos, shirts, art and everything we think is cool. We think in scenes, images and aesthetics, and throw together everything that inspires us.",
+                introFour: "Streetwear. Basketball. Anime. Art. Film. Internet culture.",
+                introFive: "We've said it for long enough: \"Bro, we should make this someday.\"",
+                introSix: "That someday is now.",
+                introSeven: "Maybe it'll be cool, maybe it'll be weird. Maybe it'll be both.",
+                introHighlight: "You haven't seen the last of The GRIMNASTICS.",
+
+                peopleHeading: "THE TWO<br>GOONS.",
+                peopleIntro: "Every good idea starts somewhere. Ours started with two people.",
+                personLabel: "THE PEOPLE BEHIND IT",
+                personStamp: "ONE HALF<br>OF THE GRIM",
+                peopleFootLeft: "TWO DIFFERENT BRAINS.",
+                peopleFootRight: "ONE SHARED PROJECT. ✳︎",
+
+                wayLabel: "02 / THE WAY WE THINK",
+                wayTitle: "NO BIG<br><span>PLAN.</span><br>JUST BIG<br>IDEAS.",
+                wayNote: "A LITTLE BIT OF EVERYTHING. A LOT OF SOMETHING.",
+                wayCopyOne: "We make what we want to make. We try things out. We see where it ends up.",
+                wayCopyTwo: "There isn't one fixed direction or one big master plan. The fun is in discovering what happens when ideas meet.",
+                wayCopyThree: "THE PROCESS IS PART OF THE POINT.",
+
+                timelineHeading: "HOW DID<br>WE GET HERE?",
+                timelineSubheading: "A VERY SHORT<br>HISTORY.",
+
+                timelineTitleOne: "THE IDEA",
+                timelineCopyOne: "\"Bro, we should make this someday.\" A sentence that kept coming back.",
+
+                timelineTitleTwo: "TOO MANY PLANS",
+                timelineCopyTwo: "Ideas kept piling up. Different interests, different plans, and plenty of things to try.",
+
+                timelineTitleThree: "LET'S DO IT.",
+                timelineCopyThree: "At some point, talking about it wasn't enough anymore. Time to actually make things.",
+
+                timelineTitleFour: "HERE WE ARE.",
+                timelineCopyFour: "The GRIMNASTICS is here. Still growing, still changing, and definitely not finished.",
+
+                finalLabel: "03 / END OF INTRODUCTION",
+                finalTitle: "MAKE<br>SOME<br>NOISE.",
+                finalCopy: "The GRIMNASTICS is a work in progress. Always learning, always making, always figuring things out. Stick around.",
+
+                footerMenu: "MENU",
+                footerTitle: "TOGETHER WE CAN BE GRIMTASTIC.",
+                footerHome: "HOME",
+                footerAbout: "ABOUT",
+                footerOgs: "DE OG'S",
+                footerManifest: "MANIFEST",
+                footerChannel: "THE GRIMNASTICS CHANNEL"
+
+            },
+
+            nl: {
+
+                menu: "MENU",
+                navHome: "HOME",
+                navAbout: "OVER ONS",
+                navOgs: "DE OG'S",
+                navManifest: "MANIFEST",
+                navChannel: "HET GRIMNASTICS-KANAAL",
+
+                toplineLeft: "THE GRIMNASTICS / OVER ONS",
+                toplineRight: "TWEE MENSEN. ÉÉN GROTE BENDE.",
+
+                heroKicker: "EEN KLEINE INTRODUCTIE",
+                heroTitle: "OVER<br>ONS.",
+                heroNote: "gemaakt door twee goons.",
+                heroCopy: "TWEE GOONS.<br>TE VEEL PLANNEN.<br>TE WEINIG TIJD.",
+                heroEdition: "THE GRIMNASTICS<br>PERSOONLIJK DOSSIER 001<br>EST. 2025",
+
+                marquee: "HET IS DE NASTY GRIM OP JE SCHERM ✳︎",
+
+                storyLabel: "01 / DE INTRODUCTIE",
+                storySideLabel: "EEN VERHAAL OVER TWEE GOONS",
+                storyHeadingOne: "WADDUP.",
+                storyHeadingTwo: "WELKOM.",
+                cardLabel: "THE GRIMNASTICS",
+
+                introOne: "Welkom bij The GRIMNASTICS.",
+                introTwo: "We zijn twee goons met te veel plannen en eindelijk de kennis om ze uit te voeren.",
+                introThree: "Video's, shirts, kunst en alles wat we vet vinden. We denken in scenes, beelden en aesthetics en gooien alles wat ons inspireert bij elkaar.",
+                introFour: "Streetwear. Basketball. Anime. Kunst. Film. Internet culture.",
+                introFive: "We hebben lang genoeg gezegd: \"Bro, dit moeten we ooit maken.\"",
+                introSix: "Dat ooit is nu.",
+                introSeven: "Misschien wordt het vet, misschien wordt het raar. Misschien wordt het allebei.",
+                introHighlight: "Je hebt het laatste van The GRIMNASTICS nog niet gezien.",
+
+                peopleHeading: "DE TWEE<br>GOONS.",
+                peopleIntro: "Elk goed idee begint ergens. Dat van ons begon met twee mensen.",
+                personLabel: "DE MENSEN ERACHTER",
+                personStamp: "ÉÉN HELFT<br>VAN DE GRIM",
+                peopleFootLeft: "TWEE VERSCHILLENDE BREINEN.",
+                peopleFootRight: "ÉÉN GEZAMENLIJK PROJECT. ✳︎",
+
+                wayLabel: "02 / ONZE MANIER VAN DENKEN",
+                wayTitle: "GEEN GROOT<br><span>PLAN.</span><br>WEL GROTE<br>IDEEËN.",
+                wayNote: "EEN BEETJE VAN ALLES. EEN HELEBOEL VAN IETS.",
+                wayCopyOne: "We maken wat we willen maken. We proberen dingen uit. We zien wel waar het eindigt.",
+                wayCopyTwo: "Er is niet één vaste richting of een groot masterplan. Het leuke zit juist in ontdekken wat er gebeurt wanneer ideeën samenkomen.",
+                wayCopyThree: "HET PROCES IS OOK HET DOEL.",
+
+                timelineHeading: "HOE ZIJN<br>WE HIER GEKOMEN?",
+                timelineSubheading: "EEN HEEL KORTE<br>GESCHIEDENIS.",
+
+                timelineTitleOne: "HET IDEE",
+                timelineCopyOne: "\"Bro, dit moeten we ooit maken.\" Een zin die steeds weer terugkwam.",
+
+                timelineTitleTwo: "TE VEEL PLANNEN",
+                timelineCopyTwo: "Ideeën bleven zich opstapelen. Verschillende interesses, verschillende plannen en genoeg dingen om uit te proberen.",
+
+                timelineTitleThree: "WE GAAN HET DOEN.",
+                timelineCopyThree: "Op een gegeven moment was er genoeg over gepraat. Tijd om daadwerkelijk dingen te maken.",
+
+                timelineTitleFour: "HIER ZIJN WE.",
+                timelineCopyFour: "The GRIMNASTICS bestaat. We blijven groeien, veranderen en zijn zeker nog niet klaar.",
+
+                finalLabel: "03 / EINDE VAN DE INTRODUCTIE",
+                finalTitle: "MAAK<br>WAT<br>LAWAAI.",
+                finalCopy: "The GRIMNASTICS is nog volop in ontwikkeling. We blijven leren, maken en ontdekken. Blijf hangen.",
+
+                footerMenu: "MENU",
+                footerTitle: "SAMEN KUNNEN WE GRIMTASTIC ZIJN.",
+                footerHome: "HOME",
+                footerAbout: "OVER ONS",
+                footerOgs: "DE OG'S",
+                footerManifest: "MANIFEST",
+                footerChannel: "HET GRIMNASTICS-KANAAL"
+
+            }
+
+        };
+
+
+        /* =====================================
+           CHANGE LANGUAGE
+        ===================================== */
+
+        function setLanguage(language) {
+
+            if (!translations[language]) {
+                language = "en";
+            }
+
+            document.documentElement.lang = language;
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+
+                const key = element.dataset.i18n;
+
+                if (translations[language][key] !== undefined) {
+                    element.innerHTML = translations[language][key];
+                }
+
+            });
+
+            document.getElementById("language-en")
+                .classList.toggle("active", language === "en");
+
+            document.getElementById("language-nl")
+                .classList.toggle("active", language === "nl");
+
+            localStorage.setItem("grimnastics-language", language);
+
+        }
+
+
+        /* =====================================
+           TOP MENU
+        ===================================== */
+
+        function toggleMenu() {
+
+            document.getElementById("myDropdown")
+                .classList.toggle("show");
+
+        }
+
+
+        window.addEventListener("click", function(event) {
+
+            if (!event.target.closest(".dropdown")) {
+
+                document.getElementById("myDropdown")
+                    .classList.remove("show");
+
+            }
+
+        });
+
+
+        /* =====================================
+           FOOTER MENU
+        ===================================== */
+
+        const footerMain = document.querySelector(".grim-footer-main");
+
+        footerMain.addEventListener("click", function() {
+
+            const footer = document.querySelector(".grim-footer");
+
+            footer.classList.toggle("footer-open");
+
+        });
+
+
+        /* =====================================
+           SCROLL REVEAL
+        ===================================== */
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.12
+            });
+
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+
+        } else {
+
+            revealElements.forEach(element => {
+                element.classList.add("visible");
+            });
+
+        }
+
+
+        /* =====================================
+           LOAD SAVED LANGUAGE
+        ===================================== */
+
+        const savedLanguage =
+            localStorage.getItem("grimnastics-language") || "en";
+
+        setLanguage(savedLanguage);
+
+    </script>
+
+</body>
+</html>
