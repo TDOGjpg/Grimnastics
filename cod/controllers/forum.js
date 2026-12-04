@@ -1,6 +1,11 @@
 const SUPABASE_URL="https://tdkscvugebioxpeqoeut.supabase.co";
 const SUPABASE_KEY="sb_publishable_1UXu9y7EDbqn2lii2bRAow_j20nEfpL";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+    auth:{
+        persistSession:true,
+        autoRefreshToken:true
+    }
+});
 
 const form=document.getElementById("messageForm");
 const messagesContainer=document.getElementById("messages");
