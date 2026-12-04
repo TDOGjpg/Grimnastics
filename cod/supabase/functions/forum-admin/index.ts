@@ -43,9 +43,13 @@ Deno.serve(async (request) => {
   if (body.action === "verify") return json({ valid: true });
 
   const db = createClient(url, serviceKey, { auth: { persistSession: false } });
-  const id = typeof body.id === "string" ? body.id : "";
+  // Supabase IDs may arrive as numbers or strings depending on the table schema.
+  const rawId = body.id;
+  const id = typeof rawId === "string" || typeof rawId === "number" ? String(rawId) : "";
   const content = typeof body.content === "string" ? body.content.trim() : "";
-  if (!id) return json({ error: "Missing record id" }, 400);
+  if (!id || (typeof rawId === "number" && !Number.isSafeInteger(rawId))) {
+    return json({ error: "Missing or invalid record id" }, 400);
+  }
 
   let result;
   switch (body.action) {

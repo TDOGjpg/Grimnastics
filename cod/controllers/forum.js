@@ -60,7 +60,18 @@ async function callAdmin(action,payload={}){
     const {data,error}=await db.functions.invoke("forum-admin",{
         body:{code:adminCode,action,...payload}
     });
-    if(error)throw error;
+    if(error){
+        let message=error.message||"Admin action failed";
+        try{
+            const response=error.context;
+            if(response&&typeof response.clone==="function"){
+                const details=await response.clone().json();
+                if(details?.error)message=details.error;
+            }
+        }catch{}
+        throw new Error(message);
+    }
+    if(data?.error)throw new Error(data.error);
     return data;
 }
 
