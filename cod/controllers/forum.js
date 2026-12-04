@@ -47,8 +47,8 @@ function currentLanguage(){
 function showError(error){
     console.error("FORUM ERROR:",error);
     alert(currentLanguage()==="nl"
-        ?"OOPS! ER GING IETS MIS. CONTROLEER DE BROWSER CONSOLE."
-        :"OOPS! SOMETHING WENT WRONG. CHECK THE BROWSER CONSOLE.");
+        ?`OOPS! ER GING IETS MIS: ${error?.message||"ONBEKENDE FOUT"}`
+        :`OOPS! SOMETHING WENT WRONG: ${error?.message||"UNKNOWN ERROR"}`);
 }
 
 function formatDate(date){
@@ -290,7 +290,7 @@ async function editMessage(post){
     if(!content)return;
 
     try{
-        if(isAdmin&&post.user_id!==currentUserId){
+        if(isAdmin){
             await callAdmin("edit-post",{id:post.id,content});
             await loadMessages();
             return;
@@ -317,7 +317,7 @@ async function editReply(reply){
     if(!content)return;
 
     try{
-        if(isAdmin&&reply.user_id!==currentUserId){
+        if(isAdmin){
             await callAdmin("edit-reply",{id:reply.id,content});
             await loadMessages();
             return;
@@ -381,18 +381,16 @@ function displayMessages(posts,replies){
 
         /* POST OWNER OR ADMIN ACTIONS */
         if(post.user_id===currentUserId||isAdmin){
-            const isOwn=post.user_id===currentUserId;
-
             box.appendChild(createActionButton(
-                isAdmin&&!isOwn?"ADMIN / EDIT MESSAGE":"EDIT MESSAGE",
+                isAdmin?"ADMIN / EDIT MESSAGE":"EDIT MESSAGE",
                 "edit-button",
                 ()=>editMessage(post)
             ));
 
             box.appendChild(createActionButton(
-                isAdmin&&!isOwn?"ADMIN / DELETE MESSAGE":"DELETE MESSAGE",
+                isAdmin?"ADMIN / DELETE MESSAGE":"DELETE MESSAGE",
                 "delete-button",
-                ()=>deleteMessage(post.id,isAdmin&&!isOwn)
+                ()=>deleteMessage(post.id,isAdmin)
             ));
         }
 
@@ -420,18 +418,16 @@ function displayMessages(posts,replies){
             replyBox.append(replyName,replyText,replyDate);
 
             if(reply.user_id===currentUserId||isAdmin){
-                const isOwn=reply.user_id===currentUserId;
-
                 replyBox.appendChild(createActionButton(
-                    isAdmin&&!isOwn?"ADMIN / EDIT REPLY":"EDIT REPLY",
+                    isAdmin?"ADMIN / EDIT REPLY":"EDIT REPLY",
                     "edit-button",
                     ()=>editReply(reply)
                 ));
 
                 replyBox.appendChild(createActionButton(
-                    isAdmin&&!isOwn?"ADMIN / DELETE REPLY":"DELETE REPLY",
+                    isAdmin?"ADMIN / DELETE REPLY":"DELETE REPLY",
                     "delete-button",
-                    ()=>deleteReply(reply.id,isAdmin&&!isOwn)
+                    ()=>deleteReply(reply.id,isAdmin)
                 ));
             }
 
@@ -636,7 +632,7 @@ async function deleteMessage(id,asAdmin=false){
 
     }catch(error){
         console.error("DELETE MESSAGE ERROR:",error);
-        alert("THE MESSAGE COULD NOT BE DELETED. CHECK THE BROWSER CONSOLE.");
+        alert(`THE MESSAGE COULD NOT BE DELETED: ${error?.message||"UNKNOWN ERROR"}`);
     }
 }
 
@@ -660,7 +656,7 @@ async function deleteReply(id,asAdmin=false){
 
     }catch(error){
         console.error("DELETE REPLY ERROR:",error);
-        showError(error);
+        alert(`THE REPLY COULD NOT BE DELETED: ${error?.message||"UNKNOWN ERROR"}`);
     }
 }
 
