@@ -19,6 +19,14 @@ const uploadStatus=document.getElementById("uploadStatus");
 const USERNAME_KEY="grimnasticUsername";
 const MAX_FILE_SIZE=20*1024*1024;
 const MEDIA_BUCKET="forum-media";
+const ALLOWED_MEDIA_TYPES=new Set([
+    "image/jpeg","image/png","image/gif","image/webp","image/avif",
+    "video/mp4","video/webm","video/quicktime"
+]);
+
+function isSupportedMedia(file){
+    return ALLOWED_MEDIA_TYPES.has(file.type);
+}
 
 let currentUserId=null;
 let loading=false;
@@ -112,6 +120,9 @@ adminLoginForm.addEventListener("submit",async function(event){
             }
         }else if(error?.context?.status===404||error?.status===404){
             adminStatus.textContent="ADMIN FUNCTION IS NOT DEPLOYED IN SUPABASE YET.";
+        }else if(error?.context?.status===429||error?.status===429){
+            adminStatus.textContent="ADMIN ACCESS LOCKED FOR 15 MINUTES.";
+            adminPanel.hidden=true;
         }else{
             adminStatus.textContent="ADMIN CHECK UNAVAILABLE. TRY AGAIN LATER.";
         }
@@ -125,8 +136,8 @@ mediaInput.addEventListener("change",function(){
 
     if(!file)return;
 
-    if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")){
-        alert("PLEASE CHOOSE AN IMAGE OR VIDEO.");
+    if(!isSupportedMedia(file)){
+        alert("PLEASE CHOOSE A JPG, PNG, GIF, WEBP, AVIF, MP4, WEBM OR MOV FILE.");
         mediaInput.value="";
         return;
     }
@@ -517,8 +528,8 @@ form.addEventListener("submit",async function(event){
     if(!username||!content)return;
 
     if(file){
-        if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")){
-            alert("PLEASE CHOOSE AN IMAGE OR VIDEO.");
+        if(!isSupportedMedia(file)){
+            alert("PLEASE CHOOSE A JPG, PNG, GIF, WEBP, AVIF, MP4, WEBM OR MOV FILE.");
             return;
         }
         if(file.size>MAX_FILE_SIZE){

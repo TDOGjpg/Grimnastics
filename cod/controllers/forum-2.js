@@ -2,6 +2,7 @@
 function myFunction(){
     document.getElementById("myDropdown").classList.toggle("show");
 }
+document.querySelector(".dropdown .dropbtn")?.addEventListener("click",myFunction);
 window.addEventListener("click",function(event){
     if(!event.target.matches(".dropbtn")){
         document.getElementById("myDropdown").classList.remove("show");

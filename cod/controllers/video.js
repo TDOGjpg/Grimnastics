@@ -2,6 +2,13 @@ function myFunction() {
             document.getElementById("myDropdown").classList.toggle("show");
         }
 
+        document.querySelector(".dropdown .dropbtn")?.addEventListener("click", myFunction);
+
+        document.addEventListener("click", function (event) {
+            const footerButton = event.target.closest(".grim-footer-main");
+            if (footerButton) footerButton.parentElement.classList.toggle("footer-open");
+        });
+
         window.onclick = function (event) {
             if (!event.target.matches('.dropbtn')) {
                 const dropdowns = document.getElementsByClassName("dropdown-content");

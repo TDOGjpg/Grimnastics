@@ -20,7 +20,7 @@
 
 <!-- TOP MENU -->
 <div class="dropdown">
-    <button onclick="myFunction()" class="dropbtn">MENU</button>
+    <button type="button" class="dropbtn">MENU</button>
     <div id="myDropdown" class="dropdown-content">
         <a href="home.html">HOME</a>
         <a href="about.html">ABOUT</a>
@@ -71,18 +71,16 @@
         <span data-nl="01 / DE INTRODUCTIE" data-en="01 / THE INTRODUCTION">01 / THE INTRODUCTION</span>
     </div>
 
-    <p class="channel-intro">
-        <span data-nl="EEN GRIMNASTIC MAATJE NODIG?"
-              data-en="LOOKING FOR A GRIMNASTIC PARTNER?">EEN GRIMNASTIC MAATJE NODIG?</span>
-        <br>
-        <span data-nl="OF GEWOON EEN VRAAG?"
-              data-en="OR JUST HAVE A QUESTION?">OF GEWOON EEN VRAAG?</span>
-        <br>
-        <span data-nl="HIER KUN JE TERECHT IN THE GRIMNASTICS CHANNEL."
-              data-en="THIS IS THE PLACE FOR YOU IN THE GRIMNASTICS CHANNEL.">
-            HIER KUN JE TERECHT IN THE GRIMNASTICS CHANNEL.
-        </span>
-    </p>
+    <div class="channel-intro">
+        <h2 class="channel-invitation-title"
+            data-nl="JOUW IDEE HOORT HIER."
+            data-en="YOUR IDEA BELONGS HERE.">YOUR IDEA BELONGS HERE.</h2>
+        <p class="channel-invitation-copy"
+           data-nl="Zoek je iemand om mee te trainen, wil je iets vragen of gewoon een idee delen? Laat een bericht achter. Je hebt geen account nodig. Zo groeit onze community: met elkaar."
+           data-en="Looking for someone to train with, have a question, or just want to share an idea? Leave a message. No account needed. That's how our community grows: together.">
+            Looking for someone to train with, have a question, or just want to share an idea? Leave a message. No account needed. That's how our community grows: together.
+        </p>
+    </div>
 
     <!-- NEW MESSAGE -->
     <form class="message-form" id="messageForm">
@@ -103,7 +101,7 @@
                 + ADD PHOTO / VIDEO
             </label>
 
-            <input type="file" id="mediaInput" accept="image/*,video/*">
+            <input type="file" id="mediaInput" accept=".jpg,.jpeg,.png,.gif,.webp,.avif,.mp4,.webm,.mov">
 
             <div class="media-info"
                  data-nl="ÉÉN FOTO OF VIDEO · MAX 20 MB"
@@ -172,7 +170,7 @@
     </div>
 
     <div class="account-setup" id="adminPanel">
-        <button type="button" class="post-button" id="adminToggle">ADMIN</button>
+        <button type="button" class="post-button admin-toggle" id="adminToggle">ADMIN</button>
         <form id="adminLoginForm" hidden>
             <label for="adminCode">ADMIN CODE</label>
             <input id="adminCode" name="adminCode" type="password" autocomplete="current-password" required>

@@ -90,9 +90,17 @@ button,input,textarea{font-family:myfont,Arial,sans-serif}
 .channel{max-width:1100px;margin:0 auto;padding:85px 35px 100px}
 .channel-intro{
     font-size:clamp(22px,3vw,38px);line-height:1.15;
-    max-width:850px;margin:0 0 65px;color:#9eff00
+    max-width:850px;margin:0 auto 65px;color:#9eff00;text-align:center
 }
-.channel-intro span{color:#ff0054}
+.channel-invitation-title{
+    margin:0 0 18px;font-size:clamp(38px,7vw,82px);line-height:.92;
+    color:#9eff00;text-transform:uppercase;letter-spacing:-.04em
+}
+.channel-invitation-copy{
+    max-width:690px;margin:0 auto;font-size:clamp(17px,2.1vw,23px);
+    line-height:1.45;color:#eee
+}
+.channel-invitation-copy strong{color:#ff0054}
 .section-label{
     display:flex;align-items:center;gap:15px;font-size:13px;
     letter-spacing:3px;color:#ff0054;margin-bottom:15px
@@ -332,14 +340,22 @@ button,input,textarea{font-family:myfont,Arial,sans-serif}
 /* ACCOUNT SETUP */
 .account-setup{
     display:block;position:fixed;right:16px;bottom:16px;z-index:1200;
-    width:min(340px,calc(100vw - 32px));margin:0;padding:12px;
-    border:2px solid #ff0054;background:#101010;color:#9eff00;
-    box-shadow:4px 4px 0 #9eff00
+    width:auto;max-width:calc(100vw - 24px);margin:0;padding:0;
+    border:0;background:transparent;color:#9eff00;box-shadow:none
 }
+.account-setup #adminToggle{min-height:32px;padding:7px 10px;font-size:10px;letter-spacing:1px}
+.account-setup #adminLoginForm:not([hidden]){
+    position:absolute;right:0;bottom:calc(100% + 10px);display:grid;gap:10px;
+    width:min(280px,calc(100vw - 32px));padding:14px;
+    border:2px solid #ff0054;background:#101010;box-shadow:4px 4px 0 #9eff00
+}
+.account-setup #adminLoginForm label{font-size:11px;letter-spacing:1px}
+.account-setup #adminLoginForm input{width:100%;min-width:0}
 .account-setup h3{margin:0 0 12px;font-size:25px}
 .account-setup p{color:#eee;line-height:1.5}
 .account-id{color:#ff0054!important;overflow-wrap:anywhere;user-select:all}
 .account-setup-status{color:#9eff00!important;min-height:18px}
+.account-setup-status:empty{display:none}
 
 /* BOTTOM */
 .bottom-marquee{
@@ -471,7 +487,7 @@ button,input,textarea{font-family:myfont,Arial,sans-serif}
     .reply-form textarea{width:100%;min-width:0;font-size:16px}
     .reply-form .post-button{justify-self:start}
     .delete-button,.edit-button{max-width:100%;font-size:12px}
-    .account-setup{right:10px;bottom:10px;width:min(320px,calc(100vw - 20px));padding:10px;margin:0;overflow-wrap:anywhere}
+    .account-setup{right:10px;bottom:10px;width:auto;padding:0;margin:0;overflow-wrap:anywhere}
     .account-setup form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
     .account-setup input{width:100%;min-width:0;font-size:16px}
     .bottom-marquee{padding:14px 0}

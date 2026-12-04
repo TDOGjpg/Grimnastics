@@ -19,7 +19,39 @@ async function sameSecret(input: string, expected: string) {
   ]);
   const left = new Uint8Array(a);
   const right = new Uint8Array(b);
-  return left.every((value, index) => value === right[index]);
+  let difference = 0;
+  for (let index = 0; index < left.length; index++) {
+    difference |= left[index] ^ right[index];
+  }
+  return difference === 0;
+}
+
+async function requesterFingerprint(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const ip = request.headers.get("cf-connecting-ip")
+    || request.headers.get("x-real-ip")
+    || forwarded
+    || "unknown";
+  const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") || "";
+  let userId = "unknown";
+
+  try {
+    const encodedPayload = token.split(".")[1];
+    if (encodedPayload) {
+      const base64 = encodedPayload.replace(/-/g, "+").replace(/_/g, "/");
+      const payload = JSON.parse(atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, "=")));
+      if (typeof payload.sub === "string") userId = payload.sub;
+    }
+  } catch {
+    // The Supabase gateway validates the JWT; the IP still identifies this request.
+  }
+
+  // Prefer the gateway-provided IP so creating a fresh anonymous session does not
+  // reset the lockout. Fall back to the verified session subject if no IP is present.
+  const identity = ip === "unknown" ? userId : ip;
+  const bytes = new TextEncoder().encode(identity);
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
 Deno.serve(async (request) => {
@@ -38,11 +70,21 @@ Deno.serve(async (request) => {
     return json({ error: "Invalid request" }, 400);
   }
 
+  const db = createClient(url, serviceKey, { auth: { persistSession: false } });
   const code = typeof body.code === "string" ? body.code : "";
-  if (!(await sameSecret(code, adminCode))) return json({ error: "Unauthorized" }, 401);
+  const validCode = await sameSecret(code, adminCode);
+  const { data: attempt, error: attemptError } = await db.rpc("consume_forum_admin_attempt", {
+    p_requester_hash: await requesterFingerprint(request),
+    p_is_valid: validCode,
+  });
+  if (attemptError) {
+    console.error("Forum admin rate limit unavailable:", attemptError.message);
+    return json({ error: "Admin security check unavailable" }, 503);
+  }
+  if (attempt?.locked) return json({ error: "Too many attempts. Try again later." }, 429);
+  if (!validCode) return json({ error: "Unauthorized" }, 401);
   if (body.action === "verify") return json({ valid: true });
 
-  const db = createClient(url, serviceKey, { auth: { persistSession: false } });
   // Supabase IDs may arrive as numbers or strings depending on the table schema.
   const rawId = body.id;
   const id = typeof rawId === "string" || typeof rawId === "number" ? String(rawId) : "";

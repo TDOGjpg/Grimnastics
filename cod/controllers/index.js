@@ -1,5 +1,10 @@
 /* PLAYLIST */
 
+        document.addEventListener("click", function (event) {
+            const footerButton = event.target.closest(".grim-footer-main");
+            if (footerButton) footerButton.parentElement.classList.toggle("footer-open");
+        });
+
         const tracks = [
 
             {

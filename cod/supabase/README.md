@@ -32,3 +32,11 @@ De databasebeveiliging staat in `migrations/`. Voer nieuwe migraties vanuit `cod
 ```
 
 De migratie geeft bezoekers alleen wijzigingsrecht op de inhoud (`content`) van hun eigen berichten en reacties. De bestaande row-level security blijft bepalen welke records ze mogen wijzigen of verwijderen.
+
+De upload- en adminbeveiliging staat ook in database- en Edge Function-migraties: media kan alleen naar de eigen map en met toegestane bestandstypen, en adminpogingen krijgen een server-side blokkade van 15 minuten na drie fouten.
+
+## Beveiligingsgeheimen
+
+De admincode staat alleen in `supabase/.env` en als Supabase Function secret. Dit `.env`-bestand is genegeerd door Git en hoort nooit in GitHub of Vercel te staan. De huidige willekeurige admincode is lokaal opgeslagen in dit bestand; open het daar om de ADMIN-knop te gebruiken. Als de code ooit verandert, werk dan het lokale bestand en het Supabase-geheim tegelijk bij.
+
+De frontend gebruikt alleen de publieke Supabase publishable key. De service-role key blijft in de Supabase Edge Function en wordt niet naar de browser gestuurd.

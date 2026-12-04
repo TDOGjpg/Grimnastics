@@ -23,6 +23,10 @@ function myFunction() {
     toggleMenu();
 }
 
+document.querySelectorAll(".dropdown .dropbtn").forEach(button => {
+    button.addEventListener("click", toggleMenu);
+});
+
 
 // CLOSE MENU WHEN CLICKING OUTSIDE
 

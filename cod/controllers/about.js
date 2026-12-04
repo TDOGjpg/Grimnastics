@@ -191,6 +191,11 @@ const translations = {
 
         }
 
+        document.getElementById("language-en")
+            .addEventListener("click", () => setLanguage("en"));
+        document.getElementById("language-nl")
+            .addEventListener("click", () => setLanguage("nl"));
+
 
         /* =====================================
            TOP MENU
