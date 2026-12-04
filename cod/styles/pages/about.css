@@ -559,7 +559,9 @@
             line-height: .75;
             letter-spacing: -.09em;
             margin: 80px 0 30px;
-            overflow-wrap: anywhere;
+            overflow-wrap: normal;
+            word-break: normal;
+            hyphens: none;
         }
 
         .person-nickname {
@@ -1330,13 +1332,17 @@ html {
 
             h1 {
                 max-width: 100%;
-                overflow-wrap: anywhere;
+                overflow-wrap: normal;
+                word-break: normal;
+                hyphens: none;
                 line-height: .95;
             }
 
             h2, h3, h4 {
                 max-width: 100%;
-                overflow-wrap: anywhere;
+                overflow-wrap: normal;
+                word-break: normal;
+                hyphens: none;
                 line-height: 1.05;
             }
 

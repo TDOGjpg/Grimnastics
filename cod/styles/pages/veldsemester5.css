@@ -8,7 +8,9 @@
             margin: 0 0 24px;
             font-size: clamp(2.5rem, 12vw, 9rem);
             line-height: .9;
-            overflow-wrap: anywhere;
+            overflow-wrap: normal;
+            word-break: normal;
+            hyphens: none;
         }
         .veld-page img,
         .veld-page video {

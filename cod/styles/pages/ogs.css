@@ -1327,7 +1327,9 @@ body {
 
     .archive-heading h1 {
         max-width: 100%;
-        overflow-wrap: anywhere;
+        overflow-wrap: normal;
+        word-break: normal;
+        hyphens: none;
     }
 
     .archive-intro {

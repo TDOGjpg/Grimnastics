@@ -9,7 +9,9 @@
             margin: 0 auto 28px;
             font-size: clamp(3rem, 13vw, 10rem);
             line-height: .9;
-            overflow-wrap: anywhere;
+            overflow-wrap: normal;
+            word-break: normal;
+            hyphens: none;
         }
         .toolkit-page marquee {
             margin: 0 0 32px;

@@ -10,7 +10,9 @@
             color: #ff0054;
             font-size: clamp(3rem, 15vw, 13rem);
             line-height: .85;
-            overflow-wrap: anywhere;
+            overflow-wrap: normal;
+            word-break: normal;
+            hyphens: none;
         }
         .collectief-page marquee {
             margin: 0 0 28px;

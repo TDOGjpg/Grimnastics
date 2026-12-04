@@ -1033,7 +1033,9 @@ a {
 
     .hero-logo h1 {
         white-space: normal;
-        overflow-wrap: anywhere;
+        overflow-wrap: normal;
+        word-break: normal;
+        hyphens: none;
         letter-spacing: -.075em;
         font-size: clamp(65px, 17vw, 120px);
         text-align: center;
