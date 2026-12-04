@@ -184,6 +184,56 @@
         const chaosToggle = document.getElementById("chaosToggle");
         const chaosFlash = document.getElementById("chaosFlash");
 
+        /* Keep the chaos control visible while the mobile viewport moves. */
+        const chaosMobileQuery = window.matchMedia("(max-width: 700px)");
+        let chaosPositionFrame = 0;
+
+        function updateChaosTogglePosition() {
+            if (!chaosToggle) return;
+
+            if (!chaosMobileQuery.matches) {
+                ["position", "top", "bottom", "right", "left"].forEach(property => {
+                    chaosToggle.style.removeProperty(property);
+                });
+                return;
+            }
+
+            const viewport = window.visualViewport;
+            const viewportTop = viewport ? viewport.pageTop : window.scrollY;
+            const viewportHeight = viewport ? viewport.height : window.innerHeight;
+            const safeArea = parseFloat(getComputedStyle(document.documentElement)
+                .getPropertyValue("--chaos-safe-bottom")) || 0;
+            const bottomGap = Math.max(12, safeArea);
+            const top = Math.max(
+                viewportTop + 8,
+                viewportTop + viewportHeight - chaosToggle.offsetHeight - bottomGap
+            );
+
+            chaosToggle.style.setProperty("position", "absolute", "important");
+            chaosToggle.style.setProperty("top", `${Math.round(top)}px`, "important");
+            chaosToggle.style.setProperty("bottom", "auto", "important");
+            chaosToggle.style.setProperty("right", "max(10px, env(safe-area-inset-right, 0px))", "important");
+            chaosToggle.style.setProperty("left", "auto", "important");
+        }
+
+        function scheduleChaosTogglePosition() {
+            if (chaosPositionFrame) return;
+            chaosPositionFrame = requestAnimationFrame(function () {
+                chaosPositionFrame = 0;
+                updateChaosTogglePosition();
+            });
+        }
+
+        window.addEventListener("scroll", scheduleChaosTogglePosition, { passive: true });
+        window.addEventListener("resize", scheduleChaosTogglePosition);
+        window.visualViewport?.addEventListener("scroll", scheduleChaosTogglePosition, { passive: true });
+        window.visualViewport?.addEventListener("resize", scheduleChaosTogglePosition);
+        chaosMobileQuery.addEventListener?.("change", scheduleChaosTogglePosition);
+        if ("ResizeObserver" in window && chaosToggle) {
+            new ResizeObserver(scheduleChaosTogglePosition).observe(chaosToggle);
+        }
+        updateChaosTogglePosition();
+
         let particleInterval = null;
         let chaosInterval = null;
         let bannerInterval = null;
