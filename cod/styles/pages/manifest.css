@@ -840,7 +840,7 @@ button { cursor: pointer; }
 }
 
 .side-quest::before {
-    content: "✳";
+    content: "✳︎";
     position: absolute;
     top: -80px;
     right: -25px;
@@ -932,7 +932,7 @@ button { cursor: pointer; }
 }
 
 .ending::before {
-    content: "✳";
+    content: "✳︎";
     position: absolute;
     left: -5vw;
     bottom: -16vw;

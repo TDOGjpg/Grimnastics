@@ -305,7 +305,7 @@
                 .then(() => {
 
                     playButton.textContent = "PAUSE";
-                    status.textContent = "ON AIR ✳";
+                    status.textContent = "ON AIR ✳︎";
 
                     radioPlayer.classList.add("is-playing");
 
@@ -483,7 +483,7 @@
         audio.addEventListener("playing", () => {
 
             playButton.textContent = "PAUSE";
-            status.textContent = "ON AIR ✳";
+            status.textContent = "ON AIR ✳︎";
 
             radioPlayer.classList.add("is-playing");
 

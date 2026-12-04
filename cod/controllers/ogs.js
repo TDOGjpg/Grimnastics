@@ -190,7 +190,7 @@
         let flashInterval = null;
 
         const chaosSymbols = [
-            "✳", "!", "ERROR", "404", "GRIM",
+            "✳︎", "!", "ERROR", "404", "GRIM",
             "NOPE", "WTF", "☠", "✕", "SYSTEM",
             "CHAOS", "???", "!!!", "∞",
             "DESTROY", "GLITCH", "HELP", "VOID"

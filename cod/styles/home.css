@@ -480,7 +480,9 @@ body {
 .manifest-decoration {
     position: absolute;
     z-index: 3;
-    font-family: Arial, sans-serif;
+    font-family: "Apple Symbols", "Noto Sans Symbols 2", "Segoe UI Symbol", Arial, sans-serif;
+    font-variant-emoji: text;
+    -webkit-font-variant-emoji: text;
     font-weight: 900;
     pointer-events: none;
     user-select: none;
@@ -769,7 +771,9 @@ body {
 }
 
 .manifest-button-bottom {
-    font-family: Arial, sans-serif;
+    font-family: Arial, "Apple Symbols", "Noto Sans Symbols 2", "Segoe UI Symbol", sans-serif;
+    font-variant-emoji: text;
+    -webkit-font-variant-emoji: text;
     font-size: clamp(12px, 1.5vw, 16px);
     font-weight: 900;
     letter-spacing: .12em;

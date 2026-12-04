@@ -665,7 +665,7 @@
         }
 
         body.chaos-mode .chaos-overlay::before {
-            content: "SYSTEM FAILURE ✳ SYSTEM FAILURE ✳ SYSTEM FAILURE ✳";
+            content: "SYSTEM FAILURE ✳︎ SYSTEM FAILURE ✳︎ SYSTEM FAILURE ✳︎";
             position: absolute;
             inset: -50%;
             display: flex;

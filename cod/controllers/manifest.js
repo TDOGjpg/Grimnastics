@@ -18,9 +18,9 @@ const translations = {
         floatingOne: "MAKE A MESS",
         floatingTwo: "STAY WEIRD",
         floatingThree: "NO PERMISSION NEEDED",
-        scrollNote: "SCROLL TO GET INTO IT ↓",
+        scrollNote: "SCROLL TO GET INTO IT ↓︎",
         heroTagline: "TWO GOONS.<br>TOO MANY PLANS.",
-        marquee: "MAKE THINGS TOGETHER ✳ MAKE THINGS TOGETHER ✳ ",
+        marquee: "MAKE THINGS TOGETHER ✳︎ MAKE THINGS TOGETHER ✳︎ ",
 
         introEyebrow: "FIRST THINGS FIRST / WHAT IS THIS?",
         introTitle: "SO, WHAT'S A GRIMNASTIC?",
@@ -33,16 +33,16 @@ const translations = {
         mindsetSticker: "UNFINISHED<br>ON PURPOSE.",
         mindsetCard1Title: "MAKE THE FIRST MOVE.",
         mindsetCard1Copy: "You do not need a masterplan. Start with a sketch, a question, a weird reference or a half-baked idea. Give the process something to react to.",
-        mindsetCard1Foot: "START BEFORE YOU'RE READY ↗",
+        mindsetCard1Foot: "START BEFORE YOU'RE READY ↗︎",
         mindsetCard2Title: "LET IT GET OUT OF HAND.",
         mindsetCard2Copy: "A good collaboration should leave room for surprises. If every detail is already decided, there is not much room left for someone else to add something.",
-        mindsetCard2Foot: "WELCOME THE DETOUR ↗",
+        mindsetCard2Foot: "WELCOME THE DETOUR ↗︎",
         mindsetCard3Title: "PASS THE AUX CORD.",
         mindsetCard3Copy: "Take turns leading. Share the tools, the attention and the credit. The best idea does not have to belong to the loudest person in the room.",
-        mindsetCard3Foot: "MAKE SPACE FOR OTHERS ↗",
+        mindsetCard3Foot: "MAKE SPACE FOR OTHERS ↗︎",
         mindsetCard4Title: "KEEP THE RECEIPTS.",
         mindsetCard4Copy: "Save the rough versions, the failed tests, the screenshots and the conversations. The messy middle is part of the work, not something to hide.",
-        mindsetCard4Foot: "PROCESS IS THE PROOF ↗",
+        mindsetCard4Foot: "PROCESS IS THE PROOF ↗︎",
         mindsetFooterLeft: "NO GURUS. NO GATEKEEPING.",
         mindsetFooterRight: "JUST PEOPLE MAKING THINGS TOGETHER.",
 
@@ -79,7 +79,7 @@ const translations = {
         challengeLabel: "BONUS ROUND / CREATIVE SIDE QUEST",
         challengeTitle: "NEED A<br>STARTING POINT?",
         challengeIntro: "Sometimes you just need a little push. Hit the button and get a random challenge. No pressure. Just make something.",
-        challengeButton: "GIVE ME A CHALLENGE ↗",
+        challengeButton: "GIVE ME A CHALLENGE ↗︎",
         challengePlaceholder: "YOUR NEXT IDEA COULD BE RIGHT HERE.",
 
         endingLabel: "WHAT COMES NEXT",
@@ -87,7 +87,7 @@ const translations = {
         endingCopy: "<p>The GRIMNASTICS is not a finished idea.</p><p>It's something that changes every time someone joins, makes something, questions something or takes a different direction.</p><p>There is no perfect way to do it. There is no final version waiting to be completed.</p><p>This is just a starting point.</p>",
         endingSmall: "YOUR TURN.",
         endingCall: "NOW MAKE<br>IT YOURS.",
-        finalMarquee: "NOW MAKE IT YOURS ✳ KEEP IT MOVING ✳ ",
+        finalMarquee: "NOW MAKE IT YOURS ✳︎ KEEP IT MOVING ✳︎ ",
 
         footerMenu: "MENU",
         footerTitle: "TOGETHER WE CAN BE GRIMTASTIC.",
@@ -113,9 +113,9 @@ const translations = {
         floatingOne: "MAAK ER EEN ZOOITJE VAN",
         floatingTwo: "BLIJF VREEMD",
         floatingThree: "GEEN TOESTEMMING NODIG",
-        scrollNote: "SCROLL OM ERIN TE DUIKEN ↓",
+        scrollNote: "SCROLL OM ERIN TE DUIKEN ↓︎",
         heroTagline: "TWEE GOONS.<br>TE VEEL PLANNEN.",
-        marquee: "MAAK SAMEN IETS ✳ MAAK SAMEN IETS ✳ ",
+        marquee: "MAAK SAMEN IETS ✳︎ MAAK SAMEN IETS ✳︎ ",
 
         introEyebrow: "OM TE BEGINNEN / WAT IS DIT?",
         introTitle: "DUS, WAT IS EEN GRIMNASTIC?",
@@ -128,16 +128,16 @@ const translations = {
         mindsetSticker: "BEWUST<br>NIET AF.",
         mindsetCard1Title: "ZET DE EERSTE STAP.",
         mindsetCard1Copy: "Je hebt geen masterplan nodig. Begin met een schets, een vraag, een vreemde referentie of een halfbakken idee. Geef het proces iets om op te reageren.",
-        mindsetCard1Foot: "BEGIN VOORDAT JE ER KLAAR VOOR BENT ↗",
+        mindsetCard1Foot: "BEGIN VOORDAT JE ER KLAAR VOOR BENT ↗︎",
         mindsetCard2Title: "LAAT HET UIT DE HAND LOPEN.",
         mindsetCard2Copy: "Een goede samenwerking laat ruimte voor verrassingen. Als elk detail al vaststaat, blijft er weinig ruimte over voor iemand anders om iets toe te voegen.",
-        mindsetCard2Foot: "OMARM DE OMWEG ↗",
+        mindsetCard2Foot: "OMARM DE OMWEG ↗︎",
         mindsetCard3Title: "GEEF DE AUX-KABEL DOOR.",
         mindsetCard3Copy: "Wissel af in wie de leiding neemt. Deel de tools, de aandacht en de credits. Het beste idee hoeft niet van de luidste persoon in de ruimte te zijn.",
-        mindsetCard3Foot: "GEEF ANDEREN DE RUIMTE ↗",
+        mindsetCard3Foot: "GEEF ANDEREN DE RUIMTE ↗︎",
         mindsetCard4Title: "BEWAAR HET BEWIJS.",
         mindsetCard4Copy: "Bewaar de ruwe versies, mislukte tests, screenshots en gesprekken. Het rommelige midden hoort bij het werk. Je hoeft het niet te verbergen.",
-        mindsetCard4Foot: "HET PROCES IS HET BEWIJS ↗",
+        mindsetCard4Foot: "HET PROCES IS HET BEWIJS ↗︎",
         mindsetFooterLeft: "GEEN GOEROES. GEEN GATEKEEPING.",
         mindsetFooterRight: "GEWOON MENSEN DIE SAMEN DINGEN MAKEN.",
 
@@ -174,7 +174,7 @@ const translations = {
         challengeLabel: "BONUSRONDE / CREATIEVE SIDE QUEST",
         challengeTitle: "EEN DUWTJE<br>NODIG?",
         challengeIntro: "Soms heb je gewoon een klein zetje nodig. Klik op de knop en krijg een willekeurige uitdaging. Geen druk. Maak gewoon iets.",
-        challengeButton: "GEEF ME EEN UITDAGING ↗",
+        challengeButton: "GEEF ME EEN UITDAGING ↗︎",
         challengePlaceholder: "JE VOLGENDE IDEE STAAT MISSCHIEN HIER.",
 
         endingLabel: "WAT KOMT HIERNA",
@@ -182,7 +182,7 @@ const translations = {
         endingCopy: "<p>The GRIMNASTICS is geen afgerond idee.</p><p>Het verandert telkens wanneer iemand aansluit, iets maakt, iets in twijfel trekt of een andere richting inslaat.</p><p>Er is geen perfecte manier om het te doen. Er ligt geen definitieve versie klaar om af te maken.</p><p>Dit is alleen een beginpunt.</p>",
         endingSmall: "JIJ BENT AAN DE BEURT.",
         endingCall: "MAAK HET<br>NU VAN JOU.",
-        finalMarquee: "MAAK HET NU VAN JOU ✳ BLIJF IN BEWEGING ✳ ",
+        finalMarquee: "MAAK HET NU VAN JOU ✳︎ BLIJF IN BEWEGING ✳︎ ",
 
         footerMenu: "MENU",
         footerTitle: "SAMEN KUNNEN WE GRIMTASTIC ZIJN.",
@@ -200,18 +200,18 @@ const translations = {
 ========================================= */
 
 const principles = [
-    { icon: "✳", index: "✳", title: "r1Title", copy: "r1Copy" },
-    { icon: "↗", index: "↗", title: "r2Title", copy: "r2Copy" },
-    { icon: "✦", index: "✦", title: "r3Title", copy: "r3Copy" },
+    { icon: "✳︎", index: "✳︎", title: "r1Title", copy: "r1Copy" },
+    { icon: "↗︎", index: "↗︎", title: "r2Title", copy: "r2Copy" },
+    { icon: "✦︎", index: "✦︎", title: "r3Title", copy: "r3Copy" },
     { icon: "◎", index: "◎", title: "r4Title", copy: "r4Copy" },
-    { icon: "↔", index: "↔", title: "r5Title", copy: "r5Copy" },
-    { icon: "✳", index: "✳", title: "r6Title", copy: "r6Copy" },
+    { icon: "↔︎", index: "↔︎", title: "r5Title", copy: "r5Copy" },
+    { icon: "✳︎", index: "✳︎", title: "r6Title", copy: "r6Copy" },
     { icon: "◇", index: "◇", title: "r7Title", copy: "r7Copy" },
-    { icon: "✦", index: "✦", title: "r8Title", copy: "r8Copy" },
+    { icon: "✦︎", index: "✦︎", title: "r8Title", copy: "r8Copy" },
     { icon: "↯", index: "↯", title: "r9Title", copy: "r9Copy" },
     { icon: "∞", index: "∞", title: "r10Title", copy: "r10Copy" },
     { icon: "◉", index: "◉", title: "r11Title", copy: "r11Copy" },
-    { icon: "↗", index: "↗", title: "r12Title", copy: "r12Copy" }
+    { icon: "↗︎", index: "↗︎", title: "r12Title", copy: "r12Copy" }
 ];
 
 function renderPrinciples(language) {
@@ -556,7 +556,7 @@ document.getElementById("footerToggle").addEventListener("click", () => {
 
     /* Click sparks */
 
-    const symbols = ["✳", "✦", "↗", "✷", "＋"];
+    const symbols = ["✳︎", "✦︎", "↗︎", "✷︎", "＋"];
 
     document.addEventListener("click", event => {
         if (event.target.closest("a, button, .language-switch, .dropdown")) return;
