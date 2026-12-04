@@ -1,0 +1,4 @@
+project_id = "tdkscvugebioxpeqoeut"
+
+[functions.forum-admin]
+verify_jwt = true
