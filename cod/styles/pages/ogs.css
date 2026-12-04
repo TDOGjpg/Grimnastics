@@ -8,7 +8,6 @@
             --black: #080808;
             --white: #f2f2f2;
             --grey: #777;
-            --chaos-safe-bottom: env(safe-area-inset-bottom, 0px);
             --line: rgba(255,255,255,0.2);
         }
 
@@ -608,7 +607,7 @@
             right: max(14px, env(safe-area-inset-right, 0px));
             left: auto;
             bottom: max(14px, env(safe-area-inset-bottom, 0px));
-            z-index: 10000;
+            z-index: 2147483647;
             padding: 15px 20px;
             border: 2px solid var(--pink);
             background: var(--green);
@@ -629,7 +628,7 @@
             right: max(14px, env(safe-area-inset-right, 0px));
             left: auto;
             bottom: max(14px, env(safe-area-inset-bottom, 0px));
-            z-index: 10000;
+            z-index: 2147483647;
             background: var(--pink);
             color: var(--black);
             border: 4px solid var(--green);
@@ -1470,7 +1469,7 @@ body {
     .chaos-toggle {
         max-width: calc(100vw - 24px);
         min-height: 44px;
-        z-index: 10000;
+        z-index: 2147483647;
     }
 }
 
