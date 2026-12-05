@@ -1041,10 +1041,9 @@ a {
         hyphens: none;
         letter-spacing: -.09em;
         font-size: clamp(42px, 16vw, 88px);
-        text-align: center;
+        text-align: left;
         line-height: .8;
-        transform: scaleX(.76);
-        transform-origin: center;
+        transform: none;
     }
 
     .hero-subtitle {
