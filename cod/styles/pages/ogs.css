@@ -430,6 +430,7 @@
 
         .fashion-image-wrap {
             width: 100%;
+            aspect-ratio: 4 / 3;
             overflow: hidden;
             background: #151515;
         }
@@ -438,8 +439,8 @@
             display: block;
             width: 100%;
             height: 100%;
-            min-height: 400px;
-            object-fit: cover;
+            min-height: 0;
+            object-fit: contain;
             transition: transform .5s ease;
             cursor: zoom-in;
         }
@@ -611,14 +612,14 @@
             bottom: auto;
             z-index: 2147483647;
             transform: translateY(-50%) rotate(-4deg) scale(1.08);
-            padding: 18px 22px;
-            border: 4px solid #fff;
+            padding: 12px 15px;
+            border: 3px solid #fff;
             background: var(--pink);
             color: #080808;
-            font-size: 16px;
+            font-size: 13px;
             font-weight: 900;
             letter-spacing: 1px;
-            box-shadow: 7px 7px 0 var(--green), 0 0 24px rgba(255, 0, 84, .8);
+            box-shadow: 4px 4px 0 var(--green), 0 0 15px rgba(255, 0, 84, .65);
             transition: background .2s ease;
         }
 
@@ -642,8 +643,8 @@
             box-shadow:
                 8px 8px 0 #00eaff,
                 -5px -5px 0 #fff;
-            font-size: 17px;
-            padding: 18px 22px;
+            font-size: 14px;
+            padding: 13px 16px;
             animation: buttonMeltdown .35s infinite alternate;
             transform: translateY(-50%) rotate(4deg) scale(1.08);
         }
@@ -1000,8 +1001,8 @@
         }
 
         @keyframes buttonMeltdown {
-            from { transform: rotate(-4deg) scale(1); }
-            to { transform: rotate(4deg) scale(1.12); }
+            from { transform: translateY(-50%) rotate(-4deg) scale(.92); }
+            to { transform: translateY(-50%) rotate(4deg) scale(1); }
         }
 
         @keyframes particleFly {
@@ -1179,8 +1180,8 @@
                 gap: 30px;
             }
 
-            .fashion-item img {
-                min-height: 300px;
+        .fashion-item img {
+                min-height: 0;
             }
 
             .wip-board {
@@ -1392,7 +1393,7 @@ body {
     .film-item video {
         height: auto;
         aspect-ratio: 16 / 9;
-        object-fit: cover;
+            object-fit: contain;
     }
 
     .film-caption,
@@ -1423,7 +1424,8 @@ body {
         height: 100%;
         min-height: 0;
         aspect-ratio: 4 / 3;
-        object-fit: cover;
+        object-fit: contain;
+        background: #080808;
     }
 
     .wip-board {
@@ -1479,7 +1481,14 @@ body {
     .chaos-toggle {
         max-width: calc(100vw - 24px);
         min-height: 44px;
+        padding: 8px 10px;
+        font-size: 11px;
         z-index: 2147483647;
+    }
+
+    .chaos-toggle.active {
+        padding: 8px 10px;
+        font-size: 11px;
     }
 }
 

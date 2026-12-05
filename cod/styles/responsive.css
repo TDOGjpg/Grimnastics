@@ -143,6 +143,31 @@ code {
         -webkit-overflow-scrolling: touch;
     }
 
+    /* Keep expanded footer navigation in normal document flow on touchscreens.
+       Absolute footer menus can be clipped by mobile browser viewports. */
+    .grim-footer {
+        position: relative !important;
+        z-index: 20;
+        isolation: isolate;
+        overflow: visible !important;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        scroll-margin-bottom: 24px;
+    }
+
+    .grim-footer-dropdown {
+        position: static !important;
+        inset: auto !important;
+        width: 100% !important;
+        max-height: 0;
+        overflow: hidden;
+    }
+
+    .grim-footer.footer-open .grim-footer-dropdown {
+        position: static !important;
+        max-height: none !important;
+        overflow: visible;
+    }
+
     .fullscreen-foto,
     .foto-pagina .fullscreen-foto {
         width: 100%;
