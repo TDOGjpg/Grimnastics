@@ -117,6 +117,10 @@ code {
     body {
         width: 100%;
         min-width: 0;
+        /* Reserve scrollable room below the final content. Mobile Chrome can
+           overlay its bottom toolbar on the document's last pixels. */
+        padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+        scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
     }
 
     main,
