@@ -413,6 +413,14 @@
 
         @media (max-width: 500px) {
 
+            .radio-player.radio-clear-footer {
+                top: 12px;
+                right: 12px;
+                bottom: auto;
+                left: 12px;
+                width: auto;
+            }
+
             .radio-player {
                 top: auto;
                 right: auto;

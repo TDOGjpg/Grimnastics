@@ -521,6 +521,16 @@
 
                 if (!page) return;
 
+                const updateRadioFooterClearance = () => {
+                    const footer = page.querySelector(".grim-footer");
+                    const mobile = window.matchMedia("(max-width: 500px)").matches;
+                    const footerVisible = footer && footer.getBoundingClientRect().top < page.defaultView.innerHeight;
+                    radioPlayer.classList.toggle("radio-clear-footer", Boolean(mobile && footerVisible));
+                };
+
+                page.addEventListener("scroll", updateRadioFooterClearance, { passive: true });
+                updateRadioFooterClearance();
+
                 page.addEventListener("play", event => {
 
                     if (event.target.tagName === "VIDEO") {
