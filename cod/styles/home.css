@@ -1039,9 +1039,9 @@ a {
         overflow-wrap: normal;
         word-break: normal;
         hyphens: none;
-        letter-spacing: -.09em;
-        font-size: clamp(42px, 16vw, 88px);
-        text-align: left;
+        letter-spacing: -.12em;
+        font-size: clamp(42px, 15vw, 88px) !important;
+        text-align: center;
         line-height: .8;
         transform: none;
     }
