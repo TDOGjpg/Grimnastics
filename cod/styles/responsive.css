@@ -217,6 +217,26 @@ code {
         max-width: 100% !important;
     }
 
+    /* Keep display headings bold and unmistakably large on phones while
+       allowing them to wrap at spaces instead of clipping off-screen. */
+    h1 {
+        max-width: 100%;
+        font-size: clamp(48px, 17vw, 108px) !important;
+        line-height: .82 !important;
+        text-wrap: balance;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    h2 {
+        max-width: 100%;
+        font-size: clamp(40px, 14vw, 88px) !important;
+        line-height: .88 !important;
+        text-wrap: balance;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
     p,
     li {
         font-size: clamp(.9rem, 3.8vw, 1.1rem);
