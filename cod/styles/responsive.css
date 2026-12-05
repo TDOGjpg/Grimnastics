@@ -264,6 +264,41 @@ code {
     }
 }
 
+@media (max-width: 600px) and (orientation: portrait) {
+    main > section,
+    main > article,
+    .invitation,
+    .manifest-section,
+    .closing,
+    .channel,
+    .ogs-page > section {
+        min-height: auto !important;
+        padding-top: clamp(24px, 5svh, 42px) !important;
+        padding-bottom: clamp(24px, 5svh, 42px) !important;
+    }
+
+    .hero {
+        min-height: 72svh !important;
+        padding-top: max(100px, calc(env(safe-area-inset-top) + 72px)) !important;
+        padding-bottom: 42px !important;
+    }
+
+    .invitation-title,
+    .manifest-topline,
+    .section-heading,
+    .messages-heading {
+        margin-bottom: clamp(20px, 4svh, 34px) !important;
+    }
+
+    .hero-subtitle,
+    .archive-intro,
+    .big-button-section,
+    .film-grid,
+    .fashion-grid {
+        gap: clamp(12px, 3svh, 24px) !important;
+    }
+}
+
 @media (max-height: 500px) and (orientation: landscape) {
     .radio-player {
         max-height: calc(100dvh - 24px);
