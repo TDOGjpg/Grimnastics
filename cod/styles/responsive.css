@@ -178,12 +178,54 @@ code {
 }
 
 @media (max-width: 600px) {
-    h1 {
-        font-size: clamp(2rem, 11vw, 4.5rem);
+    html {
+        font-size: 15px;
+        overflow-x: clip;
     }
 
-    p {
-        font-size: clamp(1rem, 4vw, 1.25rem);
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    /* Some older page styles use desktop minimum widths. Clamp every item to
+       its parent on narrow screens so it stays reachable instead of being cut
+       off at the viewport edge. */
+    body * {
+        min-width: 0 !important;
+    }
+
+    body > *,
+    main,
+    section,
+    article,
+    figure,
+    form,
+    img,
+    video,
+    iframe,
+    canvas,
+    table,
+    input,
+    textarea,
+    select,
+    button {
+        max-width: 100% !important;
+    }
+
+    h1 {
+        font-size: clamp(1.8rem, 9vw, 3.2rem) !important;
+    }
+
+    h2 {
+        font-size: clamp(1.45rem, 7vw, 2.4rem) !important;
+    }
+
+    p,
+    li {
+        font-size: clamp(.9rem, 3.8vw, 1.1rem);
+        line-height: 1.45;
     }
 
     marquee {
