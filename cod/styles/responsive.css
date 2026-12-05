@@ -183,7 +183,6 @@ code {
 
 @media (max-width: 600px) {
     html {
-        font-size: 15px;
         overflow-x: clip;
     }
 
@@ -216,14 +215,6 @@ code {
     select,
     button {
         max-width: 100% !important;
-    }
-
-    h1 {
-        font-size: clamp(1.8rem, 9vw, 3.2rem) !important;
-    }
-
-    h2 {
-        font-size: clamp(1.45rem, 7vw, 2.4rem) !important;
     }
 
     p,
