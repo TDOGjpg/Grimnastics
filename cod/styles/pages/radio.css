@@ -423,3 +423,12 @@
             background: var(--pink);
             color: var(--green);
         }
+
+/* Keep the radio toggle visible when the player is collapsed. */
+.radio-player,
+.radio-player.collapsed {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 2147483647 !important;
+}
