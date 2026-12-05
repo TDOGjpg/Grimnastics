@@ -1043,6 +1043,8 @@ a {
         font-size: clamp(42px, 16vw, 88px);
         text-align: center;
         line-height: .8;
+        transform: scaleX(.76);
+        transform-origin: center;
     }
 
     .hero-subtitle {
